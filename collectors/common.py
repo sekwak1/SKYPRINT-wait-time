@@ -56,7 +56,7 @@ def items_of(j):
         it = [it]
     return it, int(body.get("totalCount") or len(it))
 
-def fetch_all(api, url, params, limit, rows=1000):
+def fetch_all(api, url, params, limit, rows=100):
     page, out = 1, []
     while True:
         j = get_json(api, url, {**params, "pageNo": page, "numOfRows": rows}, limit)
