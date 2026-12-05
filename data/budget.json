@@ -1,7 +1,7 @@
 {
  "2026-12-05": {
-  "icn_t2_queue": 6,
-  "kac_time": 5,
-  "kac_congestion": 5
+  "icn_t2_queue": 7,
+  "kac_time": 8,
+  "kac_congestion": 6
  }
 }
