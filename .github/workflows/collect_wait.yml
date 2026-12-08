@@ -31,8 +31,10 @@ jobs:
           for i in $(seq 1 "$ROUNDS"); do
             python collectors/collect_all.py || echo "수집 실패(다음 회차에 재시도)"
             python analysis/build_wait_json.py || echo "wait.json 생성 실패"
-            git add data && git commit -m "wait $(date -u +%FT%H%M)" || echo "변경 없음"
-            git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
-            [ "$i" -lt "$ROUNDS" ] && sleep 600
+          git add data budget.json && git commit -m "wait $(date -u +%FT%HM)" || echo "변경 없음"
+          git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
+          if [ "$i" -lt "$ROUNDS" ]; then sleep 600; fi
           done
+          true  
+       
           exit 0
