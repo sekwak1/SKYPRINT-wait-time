@@ -11,7 +11,7 @@ APIS = {
     "icn_t2_queue":   {"url": os.environ.get("URL_ICN_T2_QUEUE", "https://apis.data.go.kr/B551177/statusOfDepartureCongestionT2/getDepartureCongestionT2"),
                        "params": {}, "limit": int(os.environ.get("LIMIT_ICN_T2_QUEUE", 1000))},
     "icn_forecast":   {"url": os.environ.get("URL_ICN_FORECAST", "https://apis.data.go.kr/B551177/passgrAnncmt/getPassgrAnncmt"),
-                       "params": {"selectdate": "0"}, "limit": 1000, "only_hours_kst": {6, 18}},
+                       "params": {"selectdate": "0"}, "limit": 1000, "only_hours_kst": {6, 7, 18, 19, 20}},
     "kac_time":       {"url": os.environ.get("URL_KAC_TIME", "https://apis.data.go.kr/B551178/airport-process-time/v1"),
                        "params": {}, "limit": 5000},
     "kac_congestion": {"url": os.environ.get("URL_KAC_CONGESTION", "https://apis.data.go.kr/B551178/airport-congestion/v1"),
