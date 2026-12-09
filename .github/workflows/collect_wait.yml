@@ -39,3 +39,5 @@ jobs:
             git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
             [ "$i" -lt "$ROUNDS" ] && sleep 600
           done
+
+        exit 0
