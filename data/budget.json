@@ -24,9 +24,9 @@
   "icn_forecast": 5
  },
  "2026-12-09": {
-  "icn_t2_queue": 27,
-  "kac_time": 27,
-  "kac_congestion": 27,
+  "icn_t2_queue": 28,
+  "kac_time": 28,
+  "kac_congestion": 28,
   "icn_forecast": 12
  }
 }
