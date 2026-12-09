@@ -40,4 +40,5 @@ jobs:
             [ "$i" -lt "$ROUNDS" ] && sleep 600
           done
 
-        exit 0
+
+          exit 0
