@@ -25,16 +25,17 @@ jobs:
           URL_ICN_FORECAST: ${{ secrets.URL_ICN_FORECAST }}
           URL_KAC_TIME: ${{ secrets.URL_KAC_TIME }}
           URL_KAC_CONGESTION: ${{ secrets.URL_KAC_CONGESTION }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          TMAP_APP_KEY: ${{ secrets.TMAP_APP_KEY }}
           ROUNDS: ${{ github.event.schedule == '0 9 * * *' && '1' || '6' }}
         run: |
           git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
           for i in $(seq 1 "$ROUNDS"); do
             python collectors/collect_all.py || echo "수집 실패(다음 회차에 재시도)"
+            python collectors/collect_ground.py || echo "지상 구간 수집 실패"
             python analysis/build_wait_json.py || echo "wait.json 생성 실패"
-          git add -A && git commit -m "wait $(date -u +%FT%HM)" || echo "변경 없음"
-          git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
-          if [ "$i" -lt "$ROUNDS" ]; then sleep 600; fi
+            python analysis/build_ground_json.py || echo "ground.json 생성 실패"
+            git add data && git commit -m "wait $(date -u +%FT%H%M)" || echo "변경 없음"
+            git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
+            [ "$i" -lt "$ROUNDS" ] && sleep 600
           done
-          true  
-       
-          exit 0
