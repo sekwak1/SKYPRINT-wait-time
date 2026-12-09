@@ -48,7 +48,7 @@ def car_now():
     save_raw("kakao_car", rows, {"dest": DEST})
 
 
-def slots(day, start, end, step=60):
+def slots(day, start, end, step=90):
     t = dt.datetime.combine(day, dt.time(*start), KST)
     while t.time() <= dt.time(*end):
         yield t
