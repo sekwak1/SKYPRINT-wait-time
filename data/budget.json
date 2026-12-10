@@ -30,10 +30,10 @@
   "icn_forecast": 13
  },
  "2026-12-10": {
-  "icn_t2_queue": 12,
+  "icn_t2_queue": 13,
   "icn_forecast": 6,
-  "kac_time": 12,
-  "kac_congestion": 12,
-  "kakao_car": 36
+  "kac_time": 13,
+  "kac_congestion": 13,
+  "kakao_car": 39
  }
 }
