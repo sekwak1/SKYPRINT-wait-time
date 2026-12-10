@@ -27,7 +27,7 @@ jobs:
           URL_KAC_CONGESTION: ${{ secrets.URL_KAC_CONGESTION }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           TMAP_APP_KEY: ${{ secrets.TMAP_APP_KEY }}
-          ROUNDS: ${{ github.event.schedule == '0 9 * * *' && '1' || '6' }}
+          ROUNDS: ${{ github.event.schedule == '0 9 * * *' && '1' || '5' }}
         run: |
           git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
           for i in $(seq 1 "$ROUNDS"); do
