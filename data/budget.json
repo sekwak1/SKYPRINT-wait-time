@@ -39,9 +39,9 @@
   "tmap_transit": 9
  },
  "2026-12-11": {
-  "icn_t2_queue": 9,
+  "icn_t2_queue": 10,
   "icn_forecast": 5,
-  "kac_congestion": 9,
-  "kakao_car": 27
+  "kac_congestion": 10,
+  "kakao_car": 30
  }
 }
