@@ -6,9 +6,9 @@
 담는 것
   latest           가장 최근 T2 출국장 8곳의 대기인원 L·대기시간 W              [관측]
   observed         스냅샷마다 출국장(DG1/DG2) 합계 L, 평균 W, 처리율 μ̂ = L ÷ W  [관측 + 추정]
-  profile          30분 단위 시간대별 중앙값 (기본: 평일 기준, 하위 호환용)       [관측]
-  profile_weekday  평일(월~금) 30분 단위 시간대별 중앙값                       [관측]
-  profile_weekend  주말(토·일) 30분 단위 시간대별 중앙값                       [관측]
+  profile          30분 단위 시간대별 중앙값·p90 (기본: 평일 기준, 하위 호환용)   [관측]
+  profile_weekday  평일(월~금) 30분 단위 시간대별 중앙값·p90                    [관측]
+  profile_weekend  주말(토·일) 30분 단위 시간대별 중앙값·p90                    [관측]
   forecast         인천공항 승객예고 시간대별 출국장 유입 λ (t2dg1, t2dg2)      [예고]
 리틀의 법칙: L = λW  →  관측된 L, W로 그 시각의 실효 처리율 μ̂ = L / W 를 얻는다.
 레인을 k개 더 열면 같은 줄(L)을 더 큰 μ로 처리 → W' = 바닥값 + (W − 바닥값) × n / (n + k).
@@ -29,6 +29,11 @@ def rows(api):
         j = json.loads(pathlib.Path(f).read_text())
         for r in j.get("rows") or []:
             yield j["collected_at_utc"], r
+
+
+def q(a, p):
+    a = sorted(a)
+    return a[min(len(a) - 1, int(p * len(a)))]
 
 
 # ---- T2 출국장 대기 (gateId, waitLength=L, waitTime=W, occurtime) ----
@@ -66,9 +71,21 @@ def build_profile(obs_list):
         for o in obs_list:
             if o["zone"] == zone:
                 by.setdefault(slot(o["t"][11:]), []).append(o)
-        prof[zone] = [{"hhmm": k, "W": round(st.median(x["W"] for x in v), 1),
-                       "L": round(st.median(x["L"] for x in v)), "mu": round(st.median(x["mu"] for x in v)),
-                       "days": len({x["t"][:10] for x in v})} for k, v in sorted(by.items())]
+        items = []
+        for k, v in sorted(by.items()):
+            ws = [x["W"] for x in v]
+            n_days = len({x["t"][:10] for x in v})
+            w_p90 = round(q(ws, 0.9), 1) if len(ws) >= 3 else None
+            items.append({
+                "hhmm": k,
+                "W": round(st.median(ws), 1),
+                "W_p90": w_p90,
+                "n": n_days,
+                "L": round(st.median(x["L"] for x in v)),
+                "mu": round(st.median(x["mu"] for x in v)),
+                "days": n_days,
+            })
+        prof[zone] = items
     return prof
 
 
@@ -103,8 +120,9 @@ out = {
     "schema": "skyprint.wait/v1",
     "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M"),
     "per_lane_per_hour": PER_LANE, "floor_min": FLOOR,
-    "states": {"L": "관측", "W": "관측", "mu": "추정 (L ÷ W)", "profile": "관측 중앙값(평일)",
-               "profile_weekday": "관측 중앙값(평일)", "profile_weekend": "관측 중앙값(주말)",
+    "states": {"L": "관측", "W": "관측", "W_p90": "관측 90분위(표본 3개 미만 null)", "n": "표본 일수",
+               "mu": "추정 (L ÷ W)", "profile": "관측 중앙값·p90(평일)",
+               "profile_weekday": "관측 중앙값·p90(평일)", "profile_weekend": "관측 중앙값·p90(주말)",
                "forecast": "예고", "lanes": "추정 (μ̂ ÷ 레인당 400명 가정)"},
     "days": sorted({o["t"][:10] for o in observed}),
     "weekday_days": sorted({o["t"][:10] for o in obs_weekday}),
@@ -121,4 +139,4 @@ out = {
 print(f"wait.json: 스냅샷 {len(snap)}개, 평일 {len(out['weekday_days'])}일 / 주말 {len(out['weekend_days'])}일, 최신 {latest.get('t')}")
 for label, prof in [("평일", profile_weekday), ("주말", profile_weekend)]:
     for z, p in prof.items():
-        print(f"[{label}] {z}", " ".join(f"{x['hhmm']} {x['W']}분(μ̂{x['mu']})" for x in p))
+        print(f"[{label}] {z}", " ".join(f"{x['hhmm']} {x['W']}분(p90:{x['W_p90']},n:{x['n']})" for x in p))
