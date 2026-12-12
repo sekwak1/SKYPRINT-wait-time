@@ -78,6 +78,9 @@ def slot(t):   # 30분 칸 'HH:MM'
     return f"{t.hour:02d}:{30 if t.minute >= 30 else 0:02d}"
 
 
+TERM = {"P01": "T1", "P02": "T1", "P03": "T2"}      # 운항 API 터미널 코드: P01 제1터미널 · P02 탑승동(T1 항공사) · P03 제2터미널
+
+
 def need(rows, names, label):
     if not rows:
         return False
@@ -133,25 +136,39 @@ def build_parking():
             f, u, c = pick(r, "floor"), num(pick(r, "used")), num(pick(r, "cap"))
             if f is None or u is None or not c:
                 continue
-            occ = round(min(1.5, u / c), 3)
-            lots.append({"lot": f, "used": int(u), "cap": int(c), "occ": occ, "t": pick(r, "pt")})
+            occ = round(min(1.5, u / c), 3)     # 주차 대수가 면 수보다 많을 때가 있음(통로·임시 주차) → 1 넘으면 '만차 초과'
+            lots.append({"lot": f, "term": "T2" if "T2" in str(f) else "T1" if "T1" in str(f) else None, "used": int(u), "cap": int(c), "occ": occ,
+                         "free": max(0, int(c - u)), "over": u > c, "t": pick(r, "pt")})
             prof.setdefault(f, {}).setdefault(slot(at), []).append(occ)
         if lots:
             latest = (at, lots)
     if latest:
         icn = {"latest": {"t": latest[0].strftime("%Y-%m-%dT%H:%M"), "lots": latest[1]},
                "profile": {f: [{"hhmm": s, "occ": round(st.median(v), 3), "n": len(v)} for s, v in sorted(d.items())] for f, d in sorted(prof.items())}}
-    gmp = None
-    for j in files("kac_parking"):            # 김포: 키 이름이 확정되기 전이라 최신 응답을 그대로 보관
-        if j.get("rows"):
-            gmp = {"t": kst_of(j["collected_at_utc"]).strftime("%Y-%m-%dT%H:%M"), "rows": j["rows"]}
+    gmp, gprof = None, {}
+    for j in files("kac_parking"):            # 김포: parkingAirportCodeName · parkingOccupiedSpace · parkingTotalSpace · parkingCongestion
+        rows = j.get("rows") or []
+        if not rows:
+            continue
+        at = kst_of(j["collected_at_utc"]); lots = []
+        for r in rows:
+            n, u, c = r.get("parkingAirportCodeName"), num(r.get("parkingOccupiedSpace")), num(r.get("parkingTotalSpace"))
+            if not n or u is None or not c:
+                continue
+            occ = round(min(1.5, u / c), 3)
+            lots.append({"lot": n, "used": int(u), "cap": int(c), "occ": occ, "free": max(0, int(c - u)), "level": r.get("parkingCongestion"),
+                         "t": f"{r.get('sysGetdate', '')}T{str(r.get('sysGettime', ''))[:5]}"})
+            gprof.setdefault(n, {}).setdefault(slot(at), []).append(occ)
+        if lots:
+            gmp = {"latest": {"t": at.strftime("%Y-%m-%dT%H:%M"), "lots": lots},
+                   "profile": {f: [{"hhmm": s_, "occ": round(st.median(v), 3), "n": len(v)} for s_, v in sorted(d.items())] for f, d in sorted(gprof.items())}}
     if not icn and not gmp:
         print("[parking] 관측 없음 — 건너뜀"); return
     out = {"schema": "skyprint.parking/v1", "state": "관측", "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M"),
-           "icn": icn or None, "gmp_raw": gmp,
-           "note": "occ = 주차 대수 ÷ 전체 면수. 김포는 응답 키 확인 뒤 icn과 같은 모양으로 바꿀 예정(gmp_raw)."}
+           "icn": icn or None, "gmp": gmp,
+           "note": "occ = 주차 대수 ÷ 전체 면 수(1을 넘으면 면 수보다 많이 댄 것 — 통로·임시 주차). free = 남은 면(0 아래는 0)."}
     (MART / "parking.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    print(f"[parking] 인천 {len((icn or {}).get('profile', {}))}곳 · 김포 {'있음' if gmp else '없음'} → data/mart/parking.json")
+    print(f"[parking] 인천 {len((icn or {}).get('profile', {}))}곳 · 김포 {len((gmp or {}).get('profile', {}))}곳 → data/mart/parking.json")
 
 
 # ---------------------------------------------------------------- 운항(출발편)
@@ -178,9 +195,10 @@ def build_flights():
     for day, (at, rows) in sorted(by_date.items()):
         fl = []
         for r in rows:
+            tc = pick(r, "fterm")
             f = {"fn": pick(r, "fn"), "master": pick(r, "master"), "codeshare": pick(r, "codeshare"), "airline": pick(r, "airline"),
                  "dest": pick(r, "dest"), "destName": pick(r, "destName"), "std": hm(pick(r, "std")), "etd": hm(pick(r, "etd")),
-                 "term": pick(r, "fterm"), "counter": pick(r, "counter"), "gate": pick(r, "fgate"), "status": pick(r, "status")}
+                 "term": TERM.get(tc, tc), "termCode": tc, "counter": pick(r, "counter"), "gate": pick(r, "fgate"), "status": pick(r, "status")}
             if not f["fn"] or not f["std"]:
                 continue
             fl.append(f)
