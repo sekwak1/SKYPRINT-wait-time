@@ -4,10 +4,12 @@
 수집(collect_all.py) 다음 단계로 워크플로에 한 줄 추가하면 10분마다 갱신됩니다.
 
 담는 것
-  latest    가장 최근 T2 출국장 8곳의 대기인원 L·대기시간 W           [관측]
-  observed  스냅샷마다 출국장(DG1/DG2) 합계 L, 평균 W, 처리율 μ̂ = L ÷ W   [관측 + 추정]
-  profile   30분 단위 시간대별 중앙값 (며칠치를 겹쳐 '보통의 아침')       [관측]
-  forecast  인천공항 승객예고 시간대별 출국장 유입 λ (t2dg1, t2dg2)       [예고]
+  latest           가장 최근 T2 출국장 8곳의 대기인원 L·대기시간 W              [관측]
+  observed         스냅샷마다 출국장(DG1/DG2) 합계 L, 평균 W, 처리율 μ̂ = L ÷ W  [관측 + 추정]
+  profile          30분 단위 시간대별 중앙값 (기본: 평일 기준, 하위 호환용)       [관측]
+  profile_weekday  평일(월~금) 30분 단위 시간대별 중앙값                       [관측]
+  profile_weekend  주말(토·일) 30분 단위 시간대별 중앙값                       [관측]
+  forecast         인천공항 승객예고 시간대별 출국장 유입 λ (t2dg1, t2dg2)      [예고]
 리틀의 법칙: L = λW  →  관측된 L, W로 그 시각의 실효 처리율 μ̂ = L / W 를 얻는다.
 레인을 k개 더 열면 같은 줄(L)을 더 큰 μ로 처리 → W' = 바닥값 + (W − 바닥값) × n / (n + k).
 """
@@ -51,19 +53,31 @@ for t, gates in sorted(snap.items()):
         observed.append({"t": t.strftime("%Y-%m-%dT%H:%M"), "zone": zone, "L": round(L),
                          "W": round(W, 1), "mu": round(L / (W / 60)), "gates": len(g)})
 
+
 def slot(hhmm):                      # 30분 단위로 반올림
     h, m = map(int, hhmm.split(":")); m = h * 60 + m; m = int(round(m / 30) * 30)
     return f"{m // 60:02d}:{m % 60:02d}"
 
-profile = {}
-for zone in ("DG1", "DG2"):
-    by = {}
-    for o in observed:
-        if o["zone"] == zone:
-            by.setdefault(slot(o["t"][11:]), []).append(o)
-    profile[zone] = [{"hhmm": k, "W": round(st.median(x["W"] for x in v), 1),
-                      "L": round(st.median(x["L"] for x in v)), "mu": round(st.median(x["mu"] for x in v)),
-                      "days": len({x["t"][:10] for x in v})} for k, v in sorted(by.items())]
+
+def build_profile(obs_list):
+    prof = {}
+    for zone in ("DG1", "DG2"):
+        by = {}
+        for o in obs_list:
+            if o["zone"] == zone:
+                by.setdefault(slot(o["t"][11:]), []).append(o)
+        prof[zone] = [{"hhmm": k, "W": round(st.median(x["W"] for x in v), 1),
+                       "L": round(st.median(x["L"] for x in v)), "mu": round(st.median(x["mu"] for x in v)),
+                       "days": len({x["t"][:10] for x in v})} for k, v in sorted(by.items())]
+    return prof
+
+
+obs_weekday = [o for o in observed if datetime.fromisoformat(o["t"]).weekday() < 5]
+obs_weekend = [o for o in observed if datetime.fromisoformat(o["t"]).weekday() >= 5]
+
+profile_weekday = build_profile(obs_weekday)
+profile_weekend = build_profile(obs_weekend)
+profile = profile_weekday            # 기존 화면 호환을 위해 기본 profile은 평일 기준 유지
 
 latest = {}
 if snap:
@@ -89,12 +103,22 @@ out = {
     "schema": "skyprint.wait/v1",
     "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M"),
     "per_lane_per_hour": PER_LANE, "floor_min": FLOOR,
-    "states": {"L": "관측", "W": "관측", "mu": "추정 (L ÷ W)", "profile": "관측 중앙값",
+    "states": {"L": "관측", "W": "관측", "mu": "추정 (L ÷ W)", "profile": "관측 중앙값(평일)",
+               "profile_weekday": "관측 중앙값(평일)", "profile_weekend": "관측 중앙값(주말)",
                "forecast": "예고", "lanes": "추정 (μ̂ ÷ 레인당 400명 가정)"},
-    "days": sorted({o["t"][:10] for o in observed}), "snapshots": len(snap),
-    "latest": latest, "profile": profile, "forecast": forecast, "observed": observed,
+    "days": sorted({o["t"][:10] for o in observed}),
+    "weekday_days": sorted({o["t"][:10] for o in obs_weekday}),
+    "weekend_days": sorted({o["t"][:10] for o in obs_weekend}),
+    "snapshots": len(snap),
+    "latest": latest,
+    "profile": profile,
+    "profile_weekday": profile_weekday,
+    "profile_weekend": profile_weekend,
+    "forecast": forecast,
+    "observed": observed,
 }
 (MART / "wait.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-print(f"wait.json: 스냅샷 {len(snap)}개, {out['days']}, 최신 {latest.get('t')}")
-for z, p in profile.items():
-    print(z, " ".join(f"{x['hhmm']} {x['W']}분(μ̂{x['mu']})" for x in p))
+print(f"wait.json: 스냅샷 {len(snap)}개, 평일 {len(out['weekday_days'])}일 / 주말 {len(out['weekend_days'])}일, 최신 {latest.get('t')}")
+for label, prof in [("평일", profile_weekday), ("주말", profile_weekend)]:
+    for z, p in prof.items():
+        print(f"[{label}] {z}", " ".join(f"{x['hhmm']} {x['W']}분(μ̂{x['mu']})" for x in p))
