@@ -45,13 +45,13 @@
   "kakao_car": 30
  },
  "2026-12-12": {
-  "icn_t2_queue": 5,
-  "kac_congestion": 5,
+  "icn_t2_queue": 6,
+  "kac_congestion": 6,
   "kakao_car": 3,
   "icn_forecast": 4,
-  "icn_t1_queue": 4,
-  "icn_parking": 4,
-  "kac_parking": 4,
+  "icn_t1_queue": 5,
+  "icn_parking": 5,
+  "kac_parking": 5,
   "icn_flights": 20
  }
 }
