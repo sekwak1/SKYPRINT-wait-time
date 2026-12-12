@@ -1,25 +1,32 @@
 name: collect-wait
 on:
   schedule:
-    # 05:00–10:59 KST에 매시 한 번 깨우고(= 20:00–01:59 UTC), 실행 안에서 10분 간격으로 6번 수집.
-    # 정각(:00)은 GitHub 예약이 몰려 밀리므로 :05에 깨움.
+    # 05~10시(KST) 사이 매시 깨우되, 먼저 깨어난 실행 하나가 11:00(KST)까지 10분 간격으로 계속 수집한다.
+    # GitHub 예약 실행은 자주 밀리거나 건너뛰므로, 어느 한 번만 깨어나도 그때부터 11시까지가 채워지게 한 설계.
     - cron: "5 20-23 * * *"
     - cron: "5 0-1 * * *"
-    # 승객예고 저녁 버전 (18:00 KST = 09:00 UTC) — 1번만 수집
+    # 18:00 KST = 09:00 UTC — 승객예고 저녁본 + 내일 아침 자동차 예측·대중교통 + 운항 7일치, 1번만
     - cron: "0 9 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      probe: { description: "1이면 새 API 연결 확인만 하고 끝냄", required: false, default: "0" }
 permissions: { contents: write }
-concurrency: { group: collect-wait, cancel-in-progress: false }   # 앞 실행이 끝나기 전에 다음이 깨면 기다렸다가 이어서
+concurrency: { group: collect-wait, cancel-in-progress: false }   # 뒤에 깨어난 실행은 앞 실행이 끝난 뒤 시작 → 11시가 지났으면 바로 끝남
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 370
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests pandas
+      - name: probe new APIs (수동 실행에서 probe=1일 때만)
+        if: ${{ github.event.inputs.probe == '1' }}
+        env: { DATA_GO_KR_KEY: "${{ secrets.DATA_GO_KR_KEY }}" }
+        run: python tools/probe_apis.py
       - name: collect every 10 min
+        if: ${{ github.event.inputs.probe != '1' }}
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           URL_ICN_FORECAST: ${{ secrets.URL_ICN_FORECAST }}
@@ -27,18 +34,20 @@ jobs:
           URL_KAC_CONGESTION: ${{ secrets.URL_KAC_CONGESTION }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           TMAP_APP_KEY: ${{ secrets.TMAP_APP_KEY }}
-          ROUNDS: ${{ github.event.schedule == '0 9 * * *' && '1' || '5' }}
+          ONCE: ${{ (github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
         run: |
           git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
-          for i in $(seq 1 "$ROUNDS"); do
+          END=$(TZ=Asia/Seoul date -d 'today 11:00' +%s)
+          while true; do
             python collectors/collect_all.py || echo "수집 실패(다음 회차에 재시도)"
+            python collectors/collect_extra.py || echo "추가 수집 실패(다음 회차에 재시도)"
             python collectors/collect_ground.py || echo "지상 구간 수집 실패"
             python analysis/build_wait_json.py || echo "wait.json 생성 실패"
             python analysis/build_ground_json.py || echo "ground.json 생성 실패"
+            python analysis/build_extra_json.py || echo "추가 mart 생성 실패"
             git add -A && git commit -m "wait $(date -u +%FT%H%M)" || echo "변경 없음"
             git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
-            [ "$i" -lt "$ROUNDS" ] && sleep 600
+            if [ "$ONCE" = "1" ] || [ "$(date +%s)" -ge "$END" ]; then break; fi
+            sleep 600
           done
-
-
           exit 0
