@@ -6,7 +6,7 @@ on:
     - cron: "5 20-23 * * *"
     - cron: "5 0-1 * * *"
     # 18:00 KST = 09:00 UTC — 승객예고 저녁본 + 내일 아침 자동차 예측·대중교통 + 운항 7일치, 1번만
-    - cron: "0 9 * * *"
+    - cron: "7 9 * * *"
   workflow_dispatch:
     inputs:
       probe: { description: "1이면 새 API 연결 확인만 하고 끝냄", required: false, default: "0" }
@@ -34,7 +34,7 @@ jobs:
           URL_KAC_CONGESTION: ${{ secrets.URL_KAC_CONGESTION }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           TMAP_APP_KEY: ${{ secrets.TMAP_APP_KEY }}
-          ONCE: ${{ (github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+          ONCE: ${{ (github.event.schedule == '7 9 * * *' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
         run: |
           git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
           END=$(TZ=Asia/Seoul date -d 'today 11:00' +%s)
