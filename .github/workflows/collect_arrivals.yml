@@ -1,4 +1,5 @@
 name: collect-arrivals
+# + 현장 수집(날씨·항공기 위치·국내 운항)도 저녁에 이어서, 23시대 한 번은 인천 운항 하루 확정본(--icn-final).
 # 귀국편은 저녁·밤에 몰립니다. 아침 수집(05~11시)만으로는 입국장 현황이 비어서, 16~24시(KST)에 30분마다 입국장만 따로 받습니다.
 # 입국장 API 하루 2회 × 16번 = 32회 (개발계정 하루 500회 중). 아침 수집과 같은 concurrency 그룹이라 서로 겹치지 않습니다.
 on:
@@ -20,9 +21,13 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           URL_ICN_ARR_HALL: ${{ secrets.URL_ICN_ARR_HALL }}
+          URL_KAC_FLIGHTS: ${{ secrets.URL_KAC_FLIGHTS }}
+          KAC_PARAMS: ${{ secrets.KAC_PARAMS }}
         run: |
           git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
           python collectors/collect_extra.py icn_arr_hall || echo "입국장 수집 실패(다음 회차에 재시도)"
+          python collectors/collect_live.py --icn-final || echo "현장 수집 실패"
           python analysis/build_extra_json.py || echo "추가 mart 생성 실패"
+          python analysis/build_live_json.py || echo "현장 mart 생성 실패"
           git add -A && git commit -m "arr $(date -u +%FT%H%M)" || echo "변경 없음"
           git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
