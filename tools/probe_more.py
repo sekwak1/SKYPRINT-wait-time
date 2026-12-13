@@ -19,9 +19,12 @@ def kma():
                              "fromTmFc": (now - dt.timedelta(days=6)).strftime("%Y%m%d"), "toTmFc": now.strftime("%Y%m%d")}, timeout=30)
     j = r.json(); return items_of(j)[0], (j.get("response") or {}).get("header")
 def mofa():
-    r = requests.get(os.environ.get("URL_MOFA_ALARM") or "https://apis.data.go.kr/1262000/TravelWarningServiceV3/getTravelWarningListV3",
+    r = requests.get(os.environ.get("URL_MOFA_ALARM") or "https://apis.data.go.kr/1262000/TravelAlarmService2/getTravelAlarmList2",
                      params={"serviceKey": key(), "returnType": "JSON", "pageNo": 1, "numOfRows": 5}, timeout=30)
-    j = r.json(); return items_of(j)[0], {k: j.get(k) for k in ("resultCode", "resultMsg", "totalCount") if k in j}
+    try: j = r.json()
+    except ValueError: return [], f"HTTP {r.status_code} · JSON 아님: {r.text[:200]}"
+    rows = items_of(j)[0]
+    return rows, {k: j.get(k) for k in ("resultCode", "resultMsg", "totalCount") if k in j} if rows else f"HTTP {r.status_code} · {json.dumps(j, ensure_ascii=False)[:300]}"
 def exim():
     k = os.environ.get("EXIM_KEY")
     if not k: return [], "EXIM_KEY 없음"

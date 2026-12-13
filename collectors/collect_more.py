@@ -2,7 +2,7 @@
 
   kma_warn      기상청 기상특보 통보문 (공공데이터포털 15000415)   — 수도권(서울·인천·경기) 특보 발효현황   매 실행(30분에 1번까지)
   exim_fx       한국수출입은행 현재환율 (공공데이터포털 3068846)   — 매매기준율, 오늘과 1년 전           하루 1번(11시 이후)
-  mofa_alarm    외교부 국가·지역별 여행경보 (공공데이터포털 15076237) — 나라별 여행경보 단계              하루 1번
+  mofa_alarm    외교부 국가·지역별 여행경보 (공공데이터포털 15076237, TravelAlarmService2) — 나라별 여행경보 단계              하루 1번
 
 키
   DATA_GO_KR_KEY  기존 키 그대로 (kma_warn, mofa_alarm) — 단, 두 API 각각 data.go.kr에서 '활용신청'(개발계정 자동승인)
@@ -20,13 +20,14 @@ from common import get_json, fetch_all, items_of, save_raw, spend, now_utc, KST,
 U = lambda name, default: os.environ.get(name) or default
 KMA = U("URL_KMA_WARN", "https://apis.data.go.kr/1360000/WthrWrnInfoService/getWthrWrnMsg")
 EXIM = U("URL_EXIM_FX", "https://oapi.koreaexim.go.kr/site/program/financial/exchangeJSON")
-MOFA = U("URL_MOFA_ALARM", "https://apis.data.go.kr/1262000/TravelWarningServiceV3/getTravelWarningListV3")
+MOFA = U("URL_MOFA_ALARM", "https://apis.data.go.kr/1262000/TravelAlarmService2/getTravelAlarmList2")
 STN = os.environ.get("KMA_STN", "109")          # 109 = 수도권기상청(서울·인천·경기 특보를 발표하는 관서)
 
 
 def today_files(api):
+    """오늘 받은 원본 중 행이 하나라도 있는 것 — 0행으로 저장된 날은 '아직 안 받음'으로 보고 다시 시도"""
     d = RAW / api / now_utc().astimezone(KST).strftime("%Y%m%d")
-    return sorted(d.glob("*.json")) if d.exists() else []
+    return [f for f in sorted(d.glob("*.json")) if json.loads(f.read_text()).get("rows")] if d.exists() else []
 
 
 def minutes_since_last(api):
