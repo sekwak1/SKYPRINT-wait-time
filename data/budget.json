@@ -53,5 +53,8 @@
   "icn_parking": 5,
   "kac_parking": 5,
   "icn_flights": 20
+ },
+ "2026-12-13": {
+  "icn_arr_hall": 2
  }
 }

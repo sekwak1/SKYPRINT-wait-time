@@ -1,0 +1,327 @@
+{
+ "schema": "skyprint.arrival-hall/v1",
+ "state": "관측(공항 발표 · 현재 ±2시간)",
+ "generated_at_kst": "2026-12-13T09:37",
+ "latest": {
+  "t": "2026-12-13T09:37",
+  "flights": [
+   {
+    "fn": "LO097",
+    "from": "WAW",
+    "term": "T1",
+    "hall": "B",
+    "gate": "21",
+    "sta": "2026-12-13T07:00",
+    "eta": "2026-12-13T07:50",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "7C2218",
+    "from": "DAD",
+    "term": "T1",
+    "hall": "C",
+    "gate": "115",
+    "sta": "2026-12-13T07:55",
+    "eta": "2026-12-13T07:49",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "VJ960",
+    "from": "HAN",
+    "term": "T1",
+    "hall": "D",
+    "gate": "123",
+    "sta": "2026-12-13T07:55",
+    "eta": "2026-12-13T08:06",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "ZE594",
+    "from": "DAD",
+    "term": "T1",
+    "hall": "C",
+    "gate": "114",
+    "sta": "2026-12-13T08:05",
+    "eta": "2026-12-13T07:44",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "7C2402",
+    "from": "VTE",
+    "term": "T1",
+    "hall": "E",
+    "gate": "36",
+    "sta": "2026-12-13T08:05",
+    "eta": "2026-12-13T07:47",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "7C2202",
+    "from": "HAN",
+    "term": "T1",
+    "hall": "E",
+    "gate": "38",
+    "sta": "2026-12-13T08:05",
+    "eta": "2026-12-13T07:53",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "WE206",
+    "from": "CXR",
+    "term": "T1",
+    "hall": "E",
+    "gate": "41",
+    "sta": "2026-12-13T08:15",
+    "eta": "2026-12-13T08:03",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "7C2504",
+    "from": "BKK",
+    "term": "T1",
+    "hall": "D",
+    "gate": "128",
+    "sta": "2026-12-13T08:25",
+    "eta": "2026-12-13T08:28",
+    "pax": 2,
+    "korean": 0,
+    "foreigner": 2
+   },
+   {
+    "fn": "7C2624",
+    "from": "SIN",
+    "term": "T1",
+    "hall": "C",
+    "gate": "27",
+    "sta": "2026-12-13T08:40",
+    "eta": "2026-12-13T09:10",
+    "pax": 25,
+    "korean": 0,
+    "foreigner": 25
+   },
+   {
+    "fn": "ZE536",
+    "from": "MDC",
+    "term": "T1",
+    "hall": "B",
+    "gate": "18",
+    "sta": "2026-12-13T08:50",
+    "eta": "2026-12-13T08:25",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "TW102",
+    "from": "BKK",
+    "term": "T1",
+    "hall": "D",
+    "gate": "126",
+    "sta": "2026-12-13T09:00",
+    "eta": "2026-12-13T09:00",
+    "pax": 42,
+    "korean": 0,
+    "foreigner": 42
+   },
+   {
+    "fn": "7C2304",
+    "from": "CXR",
+    "term": "T1",
+    "hall": "E",
+    "gate": "45",
+    "sta": "2026-12-13T09:05",
+    "eta": "2026-12-13T08:57",
+    "pax": 1,
+    "korean": 0,
+    "foreigner": 1
+   },
+   {
+    "fn": "TW034",
+    "from": "CXR",
+    "term": "T1",
+    "hall": "C",
+    "gate": "104",
+    "sta": "2026-12-13T09:30",
+    "eta": "2026-12-13T09:11",
+    "pax": 99,
+    "korean": 96,
+    "foreigner": 3
+   },
+   {
+    "fn": "MM701",
+    "from": "KIX",
+    "term": "T1",
+    "hall": "C",
+    "gate": "107",
+    "sta": "2026-12-13T09:45",
+    "eta": "2026-12-13T09:26",
+    "pax": 159,
+    "korean": 13,
+    "foreigner": 146
+   },
+   {
+    "fn": "SQ612",
+    "from": "SIN",
+    "term": "T1",
+    "hall": "E",
+    "gate": "46",
+    "sta": "2026-12-13T09:50",
+    "eta": "2026-12-13T09:36",
+    "pax": 301,
+    "korean": 34,
+    "foreigner": 267
+   },
+   {
+    "fn": "KE428",
+    "from": "KUL",
+    "term": "T2",
+    "hall": "K",
+    "gate": "282",
+    "sta": "2026-12-13T07:15",
+    "eta": "2026-12-13T07:37",
+    "pax": 15,
+    "korean": 0,
+    "foreigner": 15
+   },
+   {
+    "fn": "OZ762",
+    "from": "CGK",
+    "term": "T2",
+    "hall": "K",
+    "gate": "264",
+    "sta": "2026-12-13T07:40",
+    "eta": "2026-12-13T09:29",
+    "pax": 240,
+    "korean": 162,
+    "foreigner": 78
+   },
+   {
+    "fn": "LJ908",
+    "from": "GUM",
+    "term": "T2",
+    "hall": "L",
+    "gate": "208",
+    "sta": "2026-12-13T08:05",
+    "eta": "2026-12-13T08:02",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "KE654",
+    "from": "BKK",
+    "term": "T2",
+    "hall": "K",
+    "gate": "257",
+    "sta": "2026-12-13T08:15",
+    "eta": "2026-12-13T08:36",
+    "pax": 12,
+    "korean": 0,
+    "foreigner": 12
+   },
+   {
+    "fn": "GA878",
+    "from": "CGK",
+    "term": "T2",
+    "hall": "K",
+    "gate": "258",
+    "sta": "2026-12-13T08:30",
+    "eta": "2026-12-13T08:53",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "OZ740",
+    "from": "KTI",
+    "term": "T2",
+    "hall": "K",
+    "gate": "277",
+    "sta": "2026-12-13T08:35",
+    "eta": "2026-12-13T08:12",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "KE646",
+    "from": "SIN",
+    "term": "T2",
+    "hall": "L",
+    "gate": "231",
+    "sta": "2026-12-13T08:55",
+    "eta": "2026-12-13T09:05",
+    "pax": 30,
+    "korean": 0,
+    "foreigner": 30
+   },
+   {
+    "fn": "KE434",
+    "from": "DPS",
+    "term": "T2",
+    "hall": "L",
+    "gate": "225",
+    "sta": "2026-12-13T09:20",
+    "eta": "2026-12-13T08:50",
+    "pax": 21,
+    "korean": 0,
+    "foreigner": 21
+   },
+   {
+    "fn": "LJ904",
+    "from": "GUM",
+    "term": "T2",
+    "hall": "L",
+    "gate": "215",
+    "sta": "2026-12-13T09:30",
+    "eta": "2026-12-13T09:14",
+    "pax": 35,
+    "korean": 35,
+    "foreigner": 0
+   }
+  ]
+ },
+ "byHour": {
+  "T1|B": {
+   "07": 0,
+   "08": 0
+  },
+  "T1|C": {
+   "07": 0,
+   "09": 283
+  },
+  "T1|D": {
+   "08": 2,
+   "09": 42
+  },
+  "T1|E": {
+   "07": 0,
+   "08": 1,
+   "09": 301
+  },
+  "T2|K": {
+   "07": 15,
+   "08": 12,
+   "09": 240
+  },
+  "T2|L": {
+   "08": 21,
+   "09": 65
+  }
+ },
+ "note": "입국장(entrygate)별 도착 인원 = 내국인+외국인. byHour는 지금까지 받은 모든 회차를 편 단위로 합친 시간대(도착 예정·변경 시각 기준) 인원."
+}
