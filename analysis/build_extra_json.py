@@ -1,9 +1,11 @@
-"""data/raw(icn_t1_queue · icn_parking · kac_parking · icn_flights) → data/mart/ 세 파일
+"""data/raw(icn_t1_queue · icn_parking · kac_parking · icn_flights · icn_arr_flights · icn_arr_hall) → data/mart/ 다섯 파일
 
   t1_wait.json   T1 출국장별 최신 대기(L·W)와 30분 단위 시간대 중앙값        [관측]
   parking.json   인천 주차장(층)별 점유율 최신값·시간대 중앙값, 김포 최신값     [관측]
   flights.json   인천 출발편 D0~D+6: 편명·마스터 편명·예정/변경 시각·터미널·
                  체크인 카운터·게이트·상태 (편명으로 찾기용 색인 포함)          [관측(공항 발표)]
+  arrivals.json  인천 도착편 D0~D+6 — flights.json과 같은 모양(귀국 여정)          [관측(공항 발표)]
+  arrival_hall.json  도착편별 입국장·내외국인 수(현재 ±2시간)와 입국장별 시간대 인원  [관측(공항 발표)]
 
 API마다 응답 키 이름이 가이드와 조금씩 다를 수 있어, 후보 이름을 여러 개 두고 대소문자 없이 찾습니다.
 필요한 키를 하나도 못 찾으면 실제 키 목록을 출력하고 그 파일만 건너뜁니다 → 아래 CAND에 실제 이름을 추가하세요.
@@ -182,15 +184,15 @@ def hm(v):
     return None
 
 
-def build_flights():
+def build_flights(api="icn_flights", out_name="flights.json", label="출발편"):
     by_date = {}
-    for j in files("icn_flights"):         # 같은 날짜는 가장 최근 수집이 이김(파일이 시간순)
+    for j in files(api):         # 같은 날짜는 가장 최근 수집이 이김(파일이 시간순)
         rows, day = j.get("rows") or [], (j.get("meta") or {}).get("date")
-        if not day or not need(rows, ["fn", "std"], "icn_flights"):
+        if not day or not need(rows, ["fn", "std"], api):
             continue
         by_date[day] = (j["collected_at_utc"], rows)
     if not by_date:
-        print("[flights] 관측 없음 — 건너뜀"); return
+        print(f"[{out_name}] 관측 없음 — 건너뜀"); return
     out_days, index = {}, {}
     for day, (at, rows) in sorted(by_date.items()):
         fl = []
@@ -205,15 +207,46 @@ def build_flights():
             iso = f"{day[:4]}-{day[4:6]}-{day[6:]}"
             index.setdefault(str(f["fn"]).upper().replace(" ", ""), []).append([iso, len(fl) - 1])
         out_days[f"{day[:4]}-{day[4:6]}-{day[6:]}"] = {"collected_at_kst": kst_of(at).strftime("%Y-%m-%dT%H:%M"), "flights": fl}
-    out = {"schema": "skyprint.flights/v1", "state": "관측(공항 발표)", "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M"),
+    out = {"schema": "skyprint.flights/v1", "kind": label, "state": "관측(공항 발표)", "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M"),
            "days": out_days, "index": index,
            "note": "코드셰어 편명은 master(실제 운항편)의 터미널·시각을 쓰세요. etd가 있으면 변경 시각."}
-    (MART / "flights.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    print(f"[flights] {len(out_days)}일 · {sum(len(d['flights']) for d in out_days.values())}편 → data/mart/flights.json")
+    (MART / out_name).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    print(f"[{out_name}] {label} {len(out_days)}일 · {sum(len(d['flights']) for d in out_days.values())}편 → data/mart/{out_name}")
+
+
+def build_arrivals():
+    build_flights("icn_arr_flights", "arrivals.json", "도착편")
+
+
+# ---------------------------------------------------------------- 입국장(귀국): 도착편별 입국장·내외국인 수
+def build_arr_hall():
+    latest, hours = None, {}
+    for j in files("icn_arr_hall"):
+        rows = j.get("rows") or []
+        if not rows:
+            continue
+        at = kst_of(j["collected_at_utc"]); fl = []
+        for r in rows:
+            k, f = num(r.get("korean")) or 0, num(r.get("foreigner")) or 0
+            fl.append({"fn": r.get("flightid"), "from": r.get("airport"), "term": r.get("terno") or (r.get("_q") or {}).get("terno"),
+                       "hall": r.get("entrygate"), "gate": r.get("gatenumber"), "sta": hm(r.get("scheduletime")), "eta": hm(r.get("estimatedtime")), "pax": int(k + f), "korean": int(k), "foreigner": int(f)})
+            h = hm(r.get("estimatedtime") or r.get("scheduletime"))
+            if h and fl[-1]["hall"]:
+                hh = h[-5:-3]; key = f"{fl[-1]['term']}|{fl[-1]['hall']}"
+                hours.setdefault(key, {}).setdefault(hh, {})[fl[-1]["fn"]] = fl[-1]["pax"]   # 같은 편을 여러 번 받아도 한 번만 센다
+        latest = (at, fl)
+    if not latest:
+        print("[arrival_hall] 관측 없음 — 건너뜀"); return
+    out = {"schema": "skyprint.arrival-hall/v1", "state": "관측(공항 발표 · 현재 ±2시간)", "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M"),
+           "latest": {"t": latest[0].strftime("%Y-%m-%dT%H:%M"), "flights": latest[1]},
+           "byHour": {k: {h: sum(v.values()) for h, v in sorted(d.items())} for k, d in sorted(hours.items())},
+           "note": "입국장(entrygate)별 도착 인원 = 내국인+외국인. byHour는 지금까지 받은 모든 회차를 편 단위로 합친 시간대(도착 예정·변경 시각 기준) 인원."}
+    (MART / "arrival_hall.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    print(f"[arrival_hall] 도착편 {len(latest[1])} · 입국장 {len(hours)}곳 → data/mart/arrival_hall.json")
 
 
 if __name__ == "__main__":
-    for fn in (build_t1, build_parking, build_flights):
+    for fn in (build_t1, build_parking, build_flights, build_arrivals, build_arr_hall):
         try:
             fn()
         except Exception as e:             # 한 파일이 실패해도 나머지는 만든다
