@@ -1,4 +1,5 @@
 name: collect-arrivals
+# + 저녁에도 T1·T2 출국장 대기(오후·저녁 출발편의 보안검색을 실측으로) + 수도권 기상특보.
 # + 현장 수집(날씨·항공기 위치·국내 운항)도 저녁에 이어서, 23시대 한 번은 인천 운항 하루 확정본(--icn-final).
 # 귀국편은 저녁·밤에 몰립니다. 아침 수집(05~11시)만으로는 입국장 현황이 비어서, 16~24시(KST)에 30분마다 입국장만 따로 받습니다.
 # 입국장 API 하루 2회 × 16번 = 32회 (개발계정 하루 500회 중). 아침 수집과 같은 concurrency 그룹이라 서로 겹치지 않습니다.
@@ -11,7 +12,7 @@ concurrency: { group: collect-wait, cancel-in-progress: false }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,11 +24,17 @@ jobs:
           URL_ICN_ARR_HALL: ${{ secrets.URL_ICN_ARR_HALL }}
           URL_KAC_FLIGHTS: ${{ secrets.URL_KAC_FLIGHTS }}
           KAC_PARAMS: ${{ secrets.KAC_PARAMS }}
+          EXIM_KEY: ${{ secrets.EXIM_KEY }}
         run: |
           git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
           python collectors/collect_extra.py icn_arr_hall || echo "입국장 수집 실패(다음 회차에 재시도)"
+          python collectors/collect_all.py icn_t2_queue kac_time kac_congestion || echo "T2 출국장 대기·국내 공항 수집 실패"
+          python collectors/collect_extra.py icn_t1_queue || echo "T1 출국장 대기 수집 실패"
+          python collectors/collect_more.py warn fx || echo "특보·환율 수집 실패"
           python collectors/collect_live.py --icn-final || echo "현장 수집 실패"
+          python analysis/build_wait_json.py || echo "wait.json 생성 실패"
           python analysis/build_extra_json.py || echo "추가 mart 생성 실패"
           python analysis/build_live_json.py || echo "현장 mart 생성 실패"
+          python analysis/build_more_json.py || echo "보강 mart 생성 실패"
           git add -A && git commit -m "arr $(date -u +%FT%H%M)" || echo "변경 없음"
           git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
