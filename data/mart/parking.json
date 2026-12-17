@@ -1,7 +1,7 @@
 {
  "schema": "skyprint.parking/v1",
  "state": "관측",
- "generated_at_kst": "2026-12-17T19:49",
+ "generated_at_kst": "2026-12-17T20:18",
  "icn": {
   "latest": {
    "t": "2026-12-17T18:00",
