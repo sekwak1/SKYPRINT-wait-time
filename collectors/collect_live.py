@@ -101,10 +101,14 @@ def kac():
 
 def icn_final():
     """오늘 인천 출·도착 전체를 하루 끝 값으로 (밤 23시대 1번). 다음 날 아침 '어제' 값과 함께 하루 운항 실적이 됩니다."""
-    if now_utc().astimezone(KST).hour < 23 or any(json.loads(f.read_text())["meta"].get("slot") == "final" for f in day_files("icn_flights")):
+    # 23시대 실행이 GitHub 지연으로 자정을 넘겨 깨어나도(예: 12/16 분이 12/17 03시에 실행) 05시 전이면 '어제' 확정본을 받는다
+    now = now_utc().astimezone(KST)
+    if now.hour >= 23: day = now.strftime("%Y%m%d")
+    elif now.hour < 5: day = (now - dt.timedelta(days=1)).strftime("%Y%m%d")
+    else: return
+    if any(json.loads(f.read_text())["meta"].get("slot") == "final" for f in RAW.glob(f"icn_flights/*/*_{day}.json")):
         return
     from collect_extra import FLIGHTS, ARR_URL, save_day
-    day = now_utc().astimezone(KST).strftime("%Y%m%d")
     for api, url in (("icn_flights", FLIGHTS["url"]), ("icn_arr_flights", ARR_URL)):
         p = {"searchdtCode": FLIGHTS["dtcode"], "searchDate": day, "searchFrom": "0000", "searchTo": "2400", "passengerOrCargo": "P"}
         try:

@@ -42,7 +42,7 @@ for _, r in rows("icn_t2_queue"):
     try:
         t = datetime.strptime(r["occurtime"], "%Y%m%d%H%M%S")
         L, W = float(r["waitLength"]), float(r["waitTime"])
-    except (KeyError, ValueError):
+    except (KeyError, ValueError, TypeError):   # 값이 null인 응답(예: '3D센서 점검 및 업데이트')은 관측이 아니므로 건너뜀
         continue
     if W <= 0:                       # 운영 종료 시간대(0분) 제외
         continue
