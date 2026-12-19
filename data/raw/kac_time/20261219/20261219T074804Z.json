@@ -1,0 +1,1 @@
+{"api": "kac_time", "collected_at_utc": "2026-12-19T07:48:04.747936+00:00", "meta": {"url": "https://apis.data.go.kr/B551178/airport-process-time/v1", "params": {}}, "rows": [{"IATA_APCD": "CJJ", "OPR_STS_CD": "1", "PRC_HR": "16:45", "STY_TCT_AVG_A": 69.0, "STY_TCT_AVG_ALL": 691.0, "STY_TCT_AVG_B": 442.0, "STY_TCT_AVG_C": 180.0, "STY_TCT_AVG_D": 1200.0}]}
