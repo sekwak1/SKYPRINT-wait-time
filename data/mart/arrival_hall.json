@@ -1,34 +1,10 @@
 {
  "schema": "skyprint.arrival-hall/v1",
  "state": "관측(공항 발표 · 현재 ±2시간)",
- "generated_at_kst": "2026-12-19T22:18",
+ "generated_at_kst": "2026-12-19T23:22",
  "latest": {
-  "t": "2026-12-19T22:17",
+  "t": "2026-12-19T23:17",
   "flights": [
-   {
-    "fn": "PR402",
-    "from": "MNL",
-    "term": "T1",
-    "hall": "B",
-    "gate": "24",
-    "sta": "2026-12-19T19:10",
-    "eta": "2026-12-19T20:57",
-    "pax": 183,
-    "korean": 56,
-    "foreigner": 127
-   },
-   {
-    "fn": "7C1504",
-    "from": "CTS",
-    "term": "T1",
-    "hall": "C",
-    "gate": "105",
-    "sta": "2026-12-19T19:25",
-    "eta": "2026-12-19T20:35",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
    {
     "fn": "VJ860",
     "from": "SGN",
@@ -42,186 +18,6 @@
     "foreigner": 78
    },
    {
-    "fn": "7C1514",
-    "from": "HKD",
-    "term": "T1",
-    "hall": "E",
-    "gate": "35",
-    "sta": "2026-12-19T19:30",
-    "eta": "2026-12-19T20:53",
-    "pax": 2,
-    "korean": 0,
-    "foreigner": 2
-   },
-   {
-    "fn": "ZE652",
-    "from": "KOJ",
-    "term": "T1",
-    "hall": "B",
-    "gate": "22",
-    "sta": "2026-12-19T19:50",
-    "eta": "2026-12-19T20:33",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "JQ053",
-    "from": "BNE",
-    "term": "T1",
-    "hall": "C",
-    "gate": "110",
-    "sta": "2026-12-19T19:55",
-    "eta": "2026-12-19T20:43",
-    "pax": 1,
-    "korean": 0,
-    "foreigner": 1
-   },
-   {
-    "fn": "YP152",
-    "from": "HNL",
-    "term": "T1",
-    "hall": "B",
-    "gate": "6",
-    "sta": "2026-12-19T20:10",
-    "eta": "2026-12-19T20:31",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "MM709",
-    "from": "KIX",
-    "term": "T1",
-    "hall": "C",
-    "gate": "112",
-    "sta": "2026-12-19T20:15",
-    "eta": "2026-12-19T20:17",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "JQ047",
-    "from": "SYD",
-    "term": "T1",
-    "hall": "C",
-    "gate": "111",
-    "sta": "2026-12-19T20:15",
-    "eta": "2026-12-19T20:35",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "5J130",
-    "from": "CEB",
-    "term": "T1",
-    "hall": "C",
-    "gate": "113",
-    "sta": "2026-12-19T20:35",
-    "eta": "2026-12-19T20:52",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "7C2212",
-    "from": "DAD",
-    "term": "T1",
-    "hall": "D",
-    "gate": "28",
-    "sta": "2026-12-19T20:40",
-    "eta": "2026-12-19T20:36",
-    "pax": 1,
-    "korean": 0,
-    "foreigner": 1
-   },
-   {
-    "fn": "MU2043",
-    "from": "TAO",
-    "term": "T1",
-    "hall": "D",
-    "gate": "132",
-    "sta": "2026-12-19T20:40",
-    "eta": "2026-12-19T20:44",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "TW672",
-    "from": "KHH",
-    "term": "T1",
-    "hall": "B",
-    "gate": "16",
-    "sta": "2026-12-19T20:45",
-    "eta": "2026-12-19T20:59",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "MU5051",
-    "from": "PVG",
-    "term": "T1",
-    "hall": "D",
-    "gate": "126",
-    "sta": "2026-12-19T20:45",
-    "eta": "2026-12-19T20:47",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "CZ671",
-    "from": "SHE",
-    "term": "T1",
-    "hall": "D",
-    "gate": "125",
-    "sta": "2026-12-19T20:50",
-    "eta": "2026-12-19T20:32",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "CA131",
-    "from": "PKX",
-    "term": "T1",
-    "hall": "B",
-    "gate": "17",
-    "sta": "2026-12-19T20:55",
-    "eta": "2026-12-19T20:42",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "ZE634",
-    "from": "OKA",
-    "term": "T1",
-    "hall": "C",
-    "gate": "103",
-    "sta": "2026-12-19T20:55",
-    "eta": "2026-12-19T21:15",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "TW306",
-    "from": "KIX",
-    "term": "T1",
-    "hall": "B",
-    "gate": "12",
-    "sta": "2026-12-19T21:05",
-    "eta": "2026-12-19T21:07",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
     "fn": "UO626",
     "from": "HKG",
     "term": "T1",
@@ -229,21 +25,9 @@
     "gate": "114",
     "sta": "2026-12-19T21:05",
     "eta": "2026-12-19T21:24",
-    "pax": 17,
+    "pax": 1,
     "korean": 0,
-    "foreigner": 17
-   },
-   {
-    "fn": "MU5049",
-    "from": "YNT",
-    "term": "T1",
-    "hall": "D",
-    "gate": "123",
-    "sta": "2026-12-19T21:10",
-    "eta": "2026-12-19T21:07",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
+    "foreigner": 1
    },
    {
     "fn": "TW670",
@@ -253,21 +37,9 @@
     "gate": "127",
     "sta": "2026-12-19T21:10",
     "eta": "2026-12-19T22:07",
-    "pax": 178,
-    "korean": 66,
-    "foreigner": 112
-   },
-   {
-    "fn": "SC4619",
-    "from": "TAO",
-    "term": "T1",
-    "hall": "E",
-    "gate": "32",
-    "sta": "2026-12-19T21:10",
-    "eta": "2026-12-19T21:01",
-    "pax": 0,
+    "pax": 17,
     "korean": 0,
-    "foreigner": 0
+    "foreigner": 17
    },
    {
     "fn": "TW502",
@@ -277,9 +49,9 @@
     "gate": "10",
     "sta": "2026-12-19T21:15",
     "eta": "2026-12-19T21:40",
-    "pax": 26,
+    "pax": 0,
     "korean": 0,
-    "foreigner": 26
+    "foreigner": 0
    },
    {
     "fn": "7C1108",
@@ -289,9 +61,9 @@
     "gate": "118",
     "sta": "2026-12-19T21:15",
     "eta": "2026-12-19T21:43",
-    "pax": 6,
+    "pax": 0,
     "korean": 0,
-    "foreigner": 6
+    "foreigner": 0
    },
    {
     "fn": "YP112",
@@ -301,9 +73,9 @@
     "gate": "19",
     "sta": "2026-12-19T21:20",
     "eta": "2026-12-19T21:52",
-    "pax": 131,
+    "pax": 0,
     "korean": 0,
-    "foreigner": 131
+    "foreigner": 0
    },
    {
     "fn": "ZE624",
@@ -313,18 +85,6 @@
     "gate": "11",
     "sta": "2026-12-19T21:20",
     "eta": "2026-12-19T21:59",
-    "pax": 54,
-    "korean": 53,
-    "foreigner": 1
-   },
-   {
-    "fn": "CX416",
-    "from": "HKG",
-    "term": "T1",
-    "hall": "E",
-    "gate": "49",
-    "sta": "2026-12-19T21:25",
-    "eta": "2026-12-19T21:06",
     "pax": 0,
     "korean": 0,
     "foreigner": 0
@@ -361,9 +121,9 @@
     "gate": "108",
     "sta": "2026-12-19T21:35",
     "eta": "2026-12-19T22:07",
-    "pax": 181,
-    "korean": 166,
-    "foreigner": 15
+    "pax": 2,
+    "korean": 0,
+    "foreigner": 2
    },
    {
     "fn": "BI651",
@@ -390,6 +150,30 @@
     "foreigner": 0
    },
    {
+    "fn": "TW246",
+    "from": "NRT",
+    "term": "T1",
+    "hall": "C",
+    "gate": "",
+    "sta": "2026-12-19T21:50",
+    "eta": "2026-12-19T21:50",
+    "pax": 3,
+    "korean": 0,
+    "foreigner": 3
+   },
+   {
+    "fn": "TW246",
+    "from": "NRT",
+    "term": "T1",
+    "hall": "C",
+    "gate": "115",
+    "sta": "2026-12-19T21:50",
+    "eta": "2026-12-19T22:24",
+    "pax": 3,
+    "korean": 0,
+    "foreigner": 3
+   },
+   {
     "fn": "CZ339",
     "from": "CAN",
     "term": "T1",
@@ -397,9 +181,9 @@
     "gate": "121",
     "sta": "2026-12-19T21:50",
     "eta": "2026-12-19T21:33",
-    "pax": 43,
+    "pax": 0,
     "korean": 0,
-    "foreigner": 43
+    "foreigner": 0
    },
    {
     "fn": "MM711",
@@ -414,6 +198,18 @@
     "foreigner": 0
    },
    {
+    "fn": "CA709",
+    "from": "PEK",
+    "term": "T1",
+    "hall": "C",
+    "gate": "26",
+    "sta": "2026-12-19T21:55",
+    "eta": "2026-12-19T23:09",
+    "pax": 185,
+    "korean": 27,
+    "foreigner": 158
+   },
+   {
     "fn": "CZ675",
     "from": "DLC",
     "term": "T1",
@@ -421,9 +217,9 @@
     "gate": "122",
     "sta": "2026-12-19T21:55",
     "eta": "2026-12-19T21:38",
-    "pax": 17,
-    "korean": 6,
-    "foreigner": 11
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
    },
    {
     "fn": "ZE650",
@@ -433,9 +229,9 @@
     "gate": "20",
     "sta": "2026-12-19T22:00",
     "eta": "2026-12-19T22:03",
-    "pax": 151,
-    "korean": 149,
-    "foreigner": 2
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
    },
    {
     "fn": "SQ606",
@@ -445,9 +241,9 @@
     "gate": "39",
     "sta": "2026-12-19T22:00",
     "eta": "2026-12-19T21:42",
-    "pax": 201,
+    "pax": 0,
     "korean": 0,
-    "foreigner": 201
+    "foreigner": 0
    },
    {
     "fn": "TW208",
@@ -457,8 +253,8 @@
     "gate": "101",
     "sta": "2026-12-19T22:05",
     "eta": "2026-12-19T21:47",
-    "pax": 126,
-    "korean": 125,
+    "pax": 1,
+    "korean": 0,
     "foreigner": 1
    },
    {
@@ -469,9 +265,9 @@
     "gate": "131",
     "sta": "2026-12-19T22:05",
     "eta": "2026-12-19T21:52",
-    "pax": 76,
-    "korean": 18,
-    "foreigner": 58
+    "pax": 2,
+    "korean": 0,
+    "foreigner": 2
    },
    {
     "fn": "CZ315",
@@ -481,9 +277,9 @@
     "gate": "124",
     "sta": "2026-12-19T22:10",
     "eta": "2026-12-19T21:56",
-    "pax": 220,
-    "korean": 17,
-    "foreigner": 203
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
    },
    {
     "fn": "QW901",
@@ -493,189 +289,105 @@
     "gate": "23",
     "sta": "2026-12-19T22:20",
     "eta": "2026-12-19T22:10",
-    "pax": 166,
-    "korean": 144,
-    "foreigner": 22
-   },
-   {
-    "fn": "KE890",
-    "from": "PVG",
-    "term": "T2",
-    "hall": "K",
-    "gate": "260",
-    "sta": "2026-12-19T19:20",
-    "eta": "2026-12-19T20:28",
-    "pax": 1,
+    "pax": 0,
     "korean": 0,
-    "foreigner": 1
+    "foreigner": 0
    },
    {
-    "fn": "KE446",
+    "fn": "SC7685",
+    "from": "WUS",
+    "term": "T1",
+    "hall": "B",
+    "gate": "9",
+    "sta": "2026-12-19T22:35",
+    "eta": "2026-12-19T22:17",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "OM307",
+    "from": "UBN",
+    "term": "T1",
+    "hall": "B",
+    "gate": "15",
+    "sta": "2026-12-19T22:40",
+    "eta": "2026-12-19T22:31",
+    "pax": 50,
+    "korean": 0,
+    "foreigner": 50
+   },
+   {
+    "fn": "9G400",
+    "from": "SGN",
+    "term": "T1",
+    "hall": "C",
+    "gate": "112",
+    "sta": "2026-12-19T22:40",
+    "eta": "2026-12-19T22:41",
+    "pax": 84,
+    "korean": 3,
+    "foreigner": 81
+   },
+   {
+    "fn": "NX826",
+    "from": "MFM",
+    "term": "T1",
+    "hall": "B",
+    "gate": "18",
+    "sta": "2026-12-19T22:45",
+    "eta": "2026-12-19T22:47",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "9G410",
     "from": "HAN",
-    "term": "T2",
-    "hall": "K",
-    "gate": "254",
-    "sta": "2026-12-19T19:35",
-    "eta": "2026-12-19T20:41",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
+    "term": "T1",
+    "hall": "C",
+    "gate": "114",
+    "sta": "2026-12-19T22:45",
+    "eta": "2026-12-19T22:48",
+    "pax": 119,
+    "korean": 21,
+    "foreigner": 98
    },
    {
-    "fn": "KE712",
+    "fn": "SC8013",
+    "from": "SYX",
+    "term": "T1",
+    "hall": "B",
+    "gate": "8",
+    "sta": "2026-12-19T22:50",
+    "eta": "2026-12-19T22:40",
+    "pax": 45,
+    "korean": 0,
+    "foreigner": 45
+   },
+   {
+    "fn": "7C1110",
     "from": "NRT",
-    "term": "T2",
-    "hall": "K",
-    "gate": "279",
-    "sta": "2026-12-19T19:55",
-    "eta": "2026-12-19T20:20",
-    "pax": 4,
-    "korean": 0,
-    "foreigner": 4
-   },
-   {
-    "fn": "KE922",
-    "from": "LIS",
-    "term": "T2",
-    "hall": "L",
-    "gate": "222",
-    "sta": "2026-12-19T20:00",
-    "eta": "2026-12-19T20:40",
-    "pax": 0,
-    "korean": 0,
+    "term": "T1",
+    "hall": "C",
+    "gate": "105",
+    "sta": "2026-12-19T22:50",
+    "eta": "2026-12-19T22:43",
+    "pax": 47,
+    "korean": 47,
     "foreigner": 0
    },
    {
-    "fn": "LJ386",
-    "from": "KKJ",
-    "term": "T2",
-    "hall": "L",
-    "gate": "238",
-    "sta": "2026-12-19T20:05",
-    "eta": "2026-12-19T20:22",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "KE770",
-    "from": "CTS",
-    "term": "T2",
-    "hall": "L",
-    "gate": "219",
-    "sta": "2026-12-19T20:10",
-    "eta": "2026-12-19T20:51",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "KE726",
-    "from": "KIX",
-    "term": "T2",
-    "hall": "K",
-    "gate": "253",
-    "sta": "2026-12-19T20:25",
-    "eta": "2026-12-19T20:40",
-    "pax": 3,
-    "korean": 0,
-    "foreigner": 3
-   },
-   {
-    "fn": "KE862",
-    "from": "PEK",
-    "term": "T2",
-    "hall": "L",
-    "gate": "245",
-    "sta": "2026-12-19T20:25",
-    "eta": "2026-12-19T20:46",
-    "pax": 1,
-    "korean": 0,
-    "foreigner": 1
-   },
-   {
-    "fn": "KE748",
-    "from": "NGO",
-    "term": "T2",
-    "hall": "K",
-    "gate": "281",
-    "sta": "2026-12-19T20:30",
-    "eta": "2026-12-19T20:57",
-    "pax": 5,
-    "korean": 0,
-    "foreigner": 5
-   },
-   {
-    "fn": "KE2028",
+    "fn": "IT602",
     "from": "TPE",
-    "term": "T2",
-    "hall": "L",
-    "gate": "242",
-    "sta": "2026-12-19T20:30",
-    "eta": "2026-12-19T20:51",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "KE416",
-    "from": "GUM",
-    "term": "T2",
-    "hall": "K",
-    "gate": "255",
-    "sta": "2026-12-19T20:40",
-    "eta": "2026-12-19T20:59",
-    "pax": 7,
-    "korean": 0,
-    "foreigner": 7
-   },
-   {
-    "fn": "KE2174",
-    "from": "UKB",
-    "term": "T2",
-    "hall": "L",
-    "gate": "248",
-    "sta": "2026-12-19T20:40",
-    "eta": "2026-12-19T20:37",
-    "pax": 1,
-    "korean": 0,
-    "foreigner": 1
-   },
-   {
-    "fn": "LJ294",
-    "from": "NGO",
-    "term": "T2",
-    "hall": "L",
-    "gate": "232",
-    "sta": "2026-12-19T20:55",
-    "eta": "2026-12-19T20:49",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
-    "fn": "KE2150",
-    "from": "OKA",
-    "term": "T2",
-    "hall": "K",
-    "gate": "283",
-    "sta": "2026-12-19T21:10",
-    "eta": "2026-12-19T21:16",
-    "pax": 3,
-    "korean": 0,
-    "foreigner": 3
-   },
-   {
-    "fn": "KE2156",
-    "from": "KMJ",
-    "term": "T2",
-    "hall": "K",
-    "gate": "257",
-    "sta": "2026-12-19T21:15",
-    "eta": "2026-12-19T21:13",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
+    "term": "T1",
+    "hall": "C",
+    "gate": "113",
+    "sta": "2026-12-19T23:30",
+    "eta": "2026-12-19T23:56",
+    "pax": 105,
+    "korean": 92,
+    "foreigner": 13
    },
    {
     "fn": "KE472",
@@ -690,18 +402,6 @@
     "foreigner": 5
    },
    {
-    "fn": "KE2032",
-    "from": "RMQ",
-    "term": "T2",
-    "hall": "K",
-    "gate": "264",
-    "sta": "2026-12-19T21:35",
-    "eta": "2026-12-19T21:12",
-    "pax": 0,
-    "korean": 0,
-    "foreigner": 0
-   },
-   {
     "fn": "KE708",
     "from": "NRT",
     "term": "T2",
@@ -709,9 +409,9 @@
     "gate": "260",
     "sta": "2026-12-19T21:35",
     "eta": "2026-12-19T22:02",
-    "pax": 84,
-    "korean": 65,
-    "foreigner": 19
+    "pax": 6,
+    "korean": 0,
+    "foreigner": 6
    },
    {
     "fn": "LJ462",
@@ -745,9 +445,33 @@
     "gate": "209",
     "sta": "2026-12-19T21:40",
     "eta": "2026-12-19T22:04",
-    "pax": 189,
-    "korean": 176,
-    "foreigner": 13
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "LJ208",
+    "from": "CTS",
+    "term": "T2",
+    "hall": "L",
+    "gate": "215",
+    "sta": "2026-12-19T21:55",
+    "eta": "2026-12-19T22:27",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "KE734",
+    "from": "KIX",
+    "term": "T2",
+    "hall": "L",
+    "gate": "249",
+    "sta": "2026-12-19T22:00",
+    "eta": "2026-12-19T22:31",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
    },
    {
     "fn": "KE458",
@@ -762,6 +486,18 @@
     "foreigner": 3
    },
    {
+    "fn": "BX266",
+    "from": "NRT",
+    "term": "T2",
+    "hall": "L",
+    "gate": "245",
+    "sta": "2026-12-19T22:05",
+    "eta": "2026-12-19T22:25",
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
     "fn": "LJ188",
     "from": "RMQ",
     "term": "T2",
@@ -769,9 +505,81 @@
     "gate": "214",
     "sta": "2026-12-19T22:15",
     "eta": "2026-12-19T22:09",
-    "pax": 180,
-    "korean": 138,
-    "foreigner": 42
+    "pax": 0,
+    "korean": 0,
+    "foreigner": 0
+   },
+   {
+    "fn": "LJ292",
+    "from": "NGO",
+    "term": "T2",
+    "hall": "L",
+    "gate": "210",
+    "sta": "2026-12-19T22:15",
+    "eta": "2026-12-19T22:32",
+    "pax": 1,
+    "korean": 0,
+    "foreigner": 1
+   },
+   {
+    "fn": "KE716",
+    "from": "NRT",
+    "term": "T2",
+    "hall": "L",
+    "gate": "225",
+    "sta": "2026-12-19T22:15",
+    "eta": "2026-12-19T22:47",
+    "pax": 22,
+    "korean": 0,
+    "foreigner": 22
+   },
+   {
+    "fn": "RS268",
+    "from": "NRT",
+    "term": "T2",
+    "hall": "K",
+    "gate": "287",
+    "sta": "2026-12-19T22:30",
+    "eta": "2026-12-19T23:05",
+    "pax": 192,
+    "korean": 178,
+    "foreigner": 14
+   },
+   {
+    "fn": "KE782",
+    "from": "FUK",
+    "term": "T2",
+    "hall": "L",
+    "gate": "238",
+    "sta": "2026-12-19T22:35",
+    "eta": "2026-12-19T22:47",
+    "pax": 11,
+    "korean": 0,
+    "foreigner": 11
+   },
+   {
+    "fn": "KE2006",
+    "from": "HKG",
+    "term": "T2",
+    "hall": "L",
+    "gate": "220",
+    "sta": "2026-12-19T22:45",
+    "eta": "2026-12-19T22:34",
+    "pax": 1,
+    "korean": 0,
+    "foreigner": 1
+   },
+   {
+    "fn": "KE2030",
+    "from": "TPE",
+    "term": "T2",
+    "hall": "L",
+    "gate": "221",
+    "sta": "2026-12-19T22:55",
+    "eta": "2026-12-19T22:58",
+    "pax": 158,
+    "korean": 158,
+    "foreigner": 0
    }
   ]
  },
@@ -796,8 +604,8 @@
    "18": 189,
    "19": 97,
    "20": 183,
-   "21": 220,
-   "22": 356,
+   "21": 9,
+   "22": 106,
    "23": 113
   },
   "T1|C": {
@@ -821,9 +629,9 @@
    "18": 106,
    "19": 354,
    "20": 2,
-   "21": 763,
-   "22": 539,
-   "23": 268
+   "21": 625,
+   "22": 613,
+   "23": 538
   },
   "T1|D": {
    "04": 3,
@@ -843,8 +651,8 @@
    "18": 44,
    "19": 1,
    "20": 2,
-   "21": 533,
-   "22": 179
+   "21": 173,
+   "22": 18
   },
   "T1|E": {
    "04": 0,
@@ -864,7 +672,7 @@
    "18": 519,
    "19": 5,
    "20": 2,
-   "21": 202,
+   "21": 1,
    "22": 0
   },
   "T2|K": {
@@ -887,8 +695,8 @@
    "19": 46,
    "20": 223,
    "21": 11,
-   "22": 84,
-   "23": 63
+   "22": 6,
+   "23": 255
   },
   "T2|L": {
    "00": 189,
@@ -913,7 +721,7 @@
    "19": 35,
    "20": 67,
    "21": 41,
-   "22": 400,
+   "22": 194,
    "23": 392
   }
  },
