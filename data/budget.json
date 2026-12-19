@@ -173,21 +173,21 @@
   "kakao_car": 96
  },
  "2026-12-19": {
-  "icn_t2_queue": 29,
+  "icn_t2_queue": 30,
   "icn_forecast": 11,
-  "kac_time": 29,
-  "kac_congestion": 31,
-  "icn_t1_queue": 31,
-  "icn_parking": 32,
-  "icn_arr_hall": 95,
-  "kac_parking": 40,
-  "icn_flights": 129,
-  "wx_metar": 11,
+  "kac_time": 30,
+  "kac_congestion": 32,
+  "icn_t1_queue": 32,
+  "icn_parking": 33,
+  "icn_arr_hall": 99,
+  "kac_parking": 41,
+  "icn_flights": 135,
+  "wx_metar": 12,
   "wx_taf": 4,
   "adsb": 24,
-  "kac_flights": 206,
+  "kac_flights": 225,
   "kma_warn": 20,
   "mofa_alarm": 1,
-  "kakao_car": 81
+  "kakao_car": 84
  }
 }
