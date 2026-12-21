@@ -1,0 +1,79 @@
+diff --git a/.github/workflows/collect_wait.yml b/.github/workflows/collect_wait.yml
+index 55aa0358..f65c1961 100644
+--- a/.github/workflows/collect_wait.yml
++++ b/.github/workflows/collect_wait.yml
+@@ -10,10 +10,22 @@ on:
+   workflow_dispatch:
+     inputs:
+       probe: { description: "1이면 새 API 연결 확인만 하고 끝냄", required: false, default: "0" }
++      presentation_mode:
++        description: "off: 기존 수집 / package: 자료 묶기 / fetch-forecast: T2 예고 1회와 자료 묶기"
++        type: choice
++        options: ["off", "package", "fetch-forecast"]
++        default: "off"
++      presentation_date:
++        description: "발표용 자료의 대상일 (KST, YYYY-MM-DD)"
++        type: string
++        default: "2026-12-23"
+ permissions: { contents: write }
+-concurrency: { group: collect-wait, cancel-in-progress: false }   # 뒤에 깨어난 실행은 앞 실행이 끝난 뒤 시작 → 11시가 지났으면 바로 끝남
++concurrency:
++  group: ${{ (inputs.presentation_mode == 'package' || inputs.presentation_mode == 'fetch-forecast') && 'skyprint-presentation' || 'collect-wait' }}
++  cancel-in-progress: false
+ jobs:
+   run:
++    if: ${{ inputs.presentation_mode != 'package' && inputs.presentation_mode != 'fetch-forecast' }}
+     runs-on: ubuntu-latest
+     timeout-minutes: 370
+     steps:
+@@ -67,3 +79,50 @@ jobs:
+             sleep 600
+           done
+           exit 0
++
++  presentation:
++    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.presentation_mode == 'package' || inputs.presentation_mode == 'fetch-forecast') }}
++    runs-on: ubuntu-latest
++    permissions: { contents: read }
++    timeout-minutes: 8
++    steps:
++      - uses: actions/checkout@v4
++        with: { persist-credentials: false }
++      - uses: actions/checkout@v4
++        with:
++          ref: ${{ github.event.repository.default_branch }}
++          path: collected
++          persist-credentials: false
++          sparse-checkout-cone-mode: false
++          sparse-checkout: |
++            /data/raw/icn_forecast/
++            /data/raw/icn_t2_queue/
++            /data/raw/icn_flights/
++            /data/mart/wait.json
++      - uses: actions/setup-python@v5
++        with: { python-version: "3.12" }
++      - name: Fetch official T2 forecast once
++        if: ${{ inputs.presentation_mode == 'fetch-forecast' }}
++        env:
++          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
++          URL_ICN_FORECAST: ${{ secrets.URL_ICN_FORECAST }}
++          TARGET_DATE: ${{ inputs.presentation_date }}
++        run: python presentation/fetch_forecast.py --date "$TARGET_DATE" --out "$RUNNER_TEMP/t2-forecast.json"
++      - name: Build and validate presentation package
++        env:
++          TARGET_DATE: ${{ inputs.presentation_date }}
++          PRESENTATION_MODE: ${{ inputs.presentation_mode }}
++        run: |
++          args=(--source collected --date "$TARGET_DATE" --out presentation-output)
++          if [ "$PRESENTATION_MODE" = fetch-forecast ]; then
++            args+=(--forecast-file "$RUNNER_TEMP/t2-forecast.json")
++          fi
++          python presentation/build_bundle.py "${args[@]}"
++          if [ "$PRESENTATION_MODE" = fetch-forecast ]; then
++            cp "$RUNNER_TEMP/t2-forecast.json" presentation-output/forecast-source.json
++          fi
++      - uses: actions/upload-artifact@v4
++        with:
++          name: skyprint-presentation
++          path: presentation-output/
++          if-no-files-found: error

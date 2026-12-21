@@ -1,0 +1,3 @@
+﻿flight_id,carrier,origin,destination,terminal,scheduled_kst,changed_kst,gate,operator_status
+KE701,대한항공,ICN,NRT,T2,2026-12-23T09:00:00+09:00,,,
+KE703,대한항공,ICN,NRT,T2,2026-12-23T09:55:00+09:00,,,

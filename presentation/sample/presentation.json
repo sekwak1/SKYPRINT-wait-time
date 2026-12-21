@@ -1,0 +1,203 @@
+{
+  "schema": "skyprint.presentation/v1",
+  "target_date_kst": "2026-12-23",
+  "generated_at_kst": "2026-12-21T11:52:25+09:00",
+  "source_commit": "11283570d0d2312605879144757cb1b844f8ac0d",
+  "forecast": {
+    "state": "missing",
+    "kind": "official_forecast",
+    "target_date_kst": "2026-12-23",
+    "unit": "people_per_hour",
+    "source_url": "https://www.data.go.kr/data/15095066/openapi.do",
+    "source": null,
+    "complete_hours": 0,
+    "hours": []
+  },
+  "wait": {
+    "state": "archived",
+    "kind": "api_observation",
+    "terminal": "T2",
+    "window_kst": {
+      "dates": [
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "from": "05:00",
+      "until_exclusive": "07:00"
+    },
+    "coverage": [
+      {
+        "start_kst": "2026-12-22T05:00:00+09:00",
+        "DG1": 0,
+        "DG2": 0
+      },
+      {
+        "start_kst": "2026-12-22T05:30:00+09:00",
+        "DG1": 0,
+        "DG2": 0
+      },
+      {
+        "start_kst": "2026-12-22T06:00:00+09:00",
+        "DG1": 0,
+        "DG2": 0
+      },
+      {
+        "start_kst": "2026-12-22T06:30:00+09:00",
+        "DG1": 0,
+        "DG2": 0
+      },
+      {
+        "start_kst": "2026-12-23T05:00:00+09:00",
+        "DG1": 0,
+        "DG2": 0
+      },
+      {
+        "start_kst": "2026-12-23T05:30:00+09:00",
+        "DG1": 0,
+        "DG2": 0
+      },
+      {
+        "start_kst": "2026-12-23T06:00:00+09:00",
+        "DG1": 0,
+        "DG2": 0
+      },
+      {
+        "start_kst": "2026-12-23T06:30:00+09:00",
+        "DG1": 0,
+        "DG2": 0
+      }
+    ],
+    "snapshot": {
+      "observed_at_kst": "2026-12-21T10:50:00+09:00",
+      "gates": [
+        {
+          "observed_at_kst": "2026-12-21T10:50:00+09:00",
+          "gate_id": "DG1_A",
+          "zone": "DG1",
+          "wait_min": 12.0,
+          "people": 351,
+          "source": {
+            "path": "data/mart/wait.json",
+            "collected_at_utc": null
+          }
+        },
+        {
+          "observed_at_kst": "2026-12-21T10:50:00+09:00",
+          "gate_id": "DG1_B",
+          "zone": "DG1",
+          "wait_min": 12.0,
+          "people": 351,
+          "source": {
+            "path": "data/mart/wait.json",
+            "collected_at_utc": null
+          }
+        },
+        {
+          "observed_at_kst": "2026-12-21T10:50:00+09:00",
+          "gate_id": "DG1_C",
+          "zone": "DG1",
+          "wait_min": 13.0,
+          "people": 358,
+          "source": {
+            "path": "data/mart/wait.json",
+            "collected_at_utc": null
+          }
+        },
+        {
+          "observed_at_kst": "2026-12-21T10:50:00+09:00",
+          "gate_id": "DG1_D",
+          "zone": "DG1",
+          "wait_min": 7.0,
+          "people": 351,
+          "source": {
+            "path": "data/mart/wait.json",
+            "collected_at_utc": null
+          }
+        },
+        {
+          "observed_at_kst": "2026-12-21T10:50:00+09:00",
+          "gate_id": "DG2_A",
+          "zone": "DG2",
+          "wait_min": 26.0,
+          "people": 477,
+          "source": {
+            "path": "data/mart/wait.json",
+            "collected_at_utc": null
+          }
+        },
+        {
+          "observed_at_kst": "2026-12-21T10:50:00+09:00",
+          "gate_id": "DG2_B",
+          "zone": "DG2",
+          "wait_min": 34.0,
+          "people": 468,
+          "source": {
+            "path": "data/mart/wait.json",
+            "collected_at_utc": null
+          }
+        },
+        {
+          "observed_at_kst": "2026-12-21T10:50:00+09:00",
+          "gate_id": "DG2_C",
+          "zone": "DG2",
+          "wait_min": 12.0,
+          "people": 420,
+          "source": {
+            "path": "data/mart/wait.json",
+            "collected_at_utc": null
+          }
+        },
+        {
+          "observed_at_kst": "2026-12-21T10:50:00+09:00",
+          "gate_id": "DG2_D",
+          "zone": "DG2",
+          "wait_min": 12.0,
+          "people": 418,
+          "source": {
+            "path": "data/mart/wait.json",
+            "collected_at_utc": null
+          }
+        }
+      ]
+    },
+    "rows": []
+  },
+  "flights": {
+    "state": "reference",
+    "kind": "published_schedule",
+    "target_date_kst": "2026-12-23",
+    "source_url": "https://www.data.go.kr/data/15140153/openapi.do",
+    "source": {
+      "path": "data/raw/icn_flights/20261221/20261220T200326Z_20261223.json",
+      "collected_at_utc": "2026-12-20T20:03:26.803011+00:00"
+    },
+    "missing_flights": [],
+    "flight_scope_mismatches": [],
+    "candidates": [
+      {
+        "flight_id": "KE701",
+        "carrier": "대한항공",
+        "origin": "ICN",
+        "destination": "NRT",
+        "scheduled_kst": "2026-12-23T09:00:00+09:00",
+        "changed_kst": null,
+        "terminal_code": "P03",
+        "terminal": "T2",
+        "gate": null,
+        "operator_status": null
+      },
+      {
+        "flight_id": "KE703",
+        "carrier": "대한항공",
+        "origin": "ICN",
+        "destination": "NRT",
+        "scheduled_kst": "2026-12-23T09:55:00+09:00",
+        "changed_kst": null,
+        "terminal_code": "P03",
+        "terminal": "T2",
+        "gate": null,
+        "operator_status": null
+      }
+    ]
+  }
+}
