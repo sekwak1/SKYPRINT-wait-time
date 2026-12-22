@@ -4,11 +4,17 @@
   kakao_future  카카오모빌리티 미래 운행 정보 길찾기      하루 1번     · 내일 05:00~09:30 30분 간격 예측
   tmap_transit  TMAP 대중교통 경로                      하루 1번     · 내일 05:30~09:00 30분 간격 시간표 경로
 
+12/22 보강: GitHub 서버에서 카카오 접속이 하루 통째로 막히는 날이 있어(12/14·18·20·22),
+  - 카카오 호출을 3번까지 다시 시도하고(2·4초 쉬고), 실패 원인을 끝까지 남깁니다.
+  - 그래도 안 되면 같은 출발지를 TMAP 자동차 길찾기로 받아 provider="tmap"으로 표시해 둡니다.
+    (카카오와 TMAP은 계산이 달라 섞지 않습니다 — ground.json에서 car_tmap으로 따로 집계)
+  - 하루 1번 작업은 '성공한 행이 있는 파일'만 끝난 것으로 봅니다(전부 실패한 날은 다음 실행에서 다시 받음).
+
 필요한 GitHub Secrets:  KAKAO_REST_KEY, TMAP_APP_KEY   (없으면 그 부분만 건너뜀)
 실행:  python collectors/collect_ground.py            (자동차 실시간 + 필요하면 하루 1번 작업)
        python collectors/collect_ground.py --daily    (하루 1번 작업을 지금 강제로)
 """
-import os, sys, json, datetime as dt
+import os, sys, json, time, datetime as dt
 import requests
 from common import spend, save_raw, now_utc, KST, RAW
 
@@ -22,14 +28,41 @@ DEST = {"name": "인천공항 제2여객터미널", "x": 126.4334, "y": 37.4682}
 
 KAKAO = "https://apis-navi.kakaomobility.com/v1"
 TMAP = "https://apis.openapi.sk.com/transit/routes"
-LIMIT = {"kakao_car": 10000, "kakao_future": 5000, "tmap_transit": 60}   # 하루 한도(카카오 공식 무료 쿼터 / TMAP은 보수적으로)
+TMAP_CAR = "https://apis.openapi.sk.com/tmap/routes?version=1&format=json"
+LIMIT = {"kakao_car": 10000, "kakao_future": 5000, "tmap_transit": 60, "tmap_car": 1000}   # 하루 한도(카카오 공식 무료 쿼터 / TMAP은 보수적으로)
 
 
-def kakao(path, params):
-    k = os.environ.get("KAKAO_REST_KEY")
-    r = requests.get(f"{KAKAO}/{path}", headers={"Authorization": f"KakaoAK {k}"}, params=params, timeout=20)
+def kakao(path, params, tries=3):
+    """카카오 호출 — 접속 오류·5xx면 2·4초 쉬고 다시. 마지막 오류는 원인까지 담아 올림."""
+    k = os.environ.get("KAKAO_REST_KEY"); last = None
+    for i in range(tries):
+        try:
+            r = requests.get(f"{KAKAO}/{path}", headers={"Authorization": f"KakaoAK {k}"}, params=params, timeout=15)
+            if r.status_code < 500:
+                r.raise_for_status()
+                return r.json()
+            last = f"HTTP {r.status_code} {r.text[:200]}"
+        except requests.HTTPError:
+            raise                                   # 4xx(키·쿼터 문제)는 다시 해도 같음
+        except requests.RequestException as e:
+            last = f"{type(e).__name__}: {e}"
+        if i < tries - 1:
+            time.sleep(2 * (i + 1))
+    raise RuntimeError(last)
+
+
+def tmap_car(o):
+    """TMAP 자동차 길찾기(실시간 교통 반영) — 카카오가 막힌 날의 대체. 소요(초)·거리(m)만 받음."""
+    k = os.environ.get("TMAP_APP_KEY")
+    if not k:
+        raise RuntimeError("TMAP_APP_KEY 없음")
+    spend("tmap_car", LIMIT["tmap_car"])
+    r = requests.post(TMAP_CAR, timeout=20, headers={"appKey": k, "accept": "application/json", "content-type": "application/json"},
+                      json={"startX": str(o["x"]), "startY": str(o["y"]), "endX": str(DEST["x"]), "endY": str(DEST["y"]),
+                            "reqCoordType": "WGS84GEO", "resCoordType": "WGS84GEO", "searchOption": "0", "totalValue": 2})
     r.raise_for_status()
-    return r.json()
+    pr = r.json()["features"][0]["properties"]
+    return pr.get("totalTime"), pr.get("totalDistance")
 
 
 def car_now():
@@ -44,7 +77,15 @@ def car_now():
                          "duration_s": rt.get("summary", {}).get("duration"), "distance_m": rt.get("summary", {}).get("distance"),
                          "depart_kst": now_utc().astimezone(KST).strftime("%Y-%m-%dT%H:%M")})
         except Exception as e:
-            rows.append({"persona": pid, "error": str(e)[:200]})
+            err = str(e)[-400:]                     # 원인(…Caused by …)은 뒤쪽에 있어서 끝부분을 남김
+            row = {"persona": pid, "error": err}
+            try:
+                dur, dist = tmap_car(o)
+                row = {"persona": pid, "origin": o["name"], "provider": "tmap", "result_code": 0, "duration_s": dur, "distance_m": dist,
+                       "depart_kst": now_utc().astimezone(KST).strftime("%Y-%m-%dT%H:%M"), "kakao_error": err}
+            except Exception as e2:
+                row["tmap_error"] = str(e2)[-200:]
+            rows.append(row)
     save_raw("kakao_car", rows, {"dest": DEST})
 
 
@@ -67,7 +108,7 @@ def car_future(day):
                 rows.append({"persona": pid, "depart_kst": t.strftime("%Y-%m-%dT%H:%M"), "result_code": rt["result_code"],
                              "duration_s": rt.get("summary", {}).get("duration"), "distance_m": rt.get("summary", {}).get("distance")})
             except Exception as e:
-                rows.append({"persona": pid, "depart_kst": t.strftime("%Y-%m-%dT%H:%M"), "error": str(e)[:200]})
+                rows.append({"persona": pid, "depart_kst": t.strftime("%Y-%m-%dT%H:%M"), "error": str(e)[-400:]})
     save_raw("kakao_future", rows, {"target_day": day.isoformat(), "dest": DEST})
 
 
@@ -98,8 +139,9 @@ def done_for(api, day):
     """그 날짜(target_day)를 이미 받아 뒀는지 — 하루 1번 작업이 중복되지 않게."""
     for f in (RAW / api).glob("*/*.json"):
         try:
-            if json.loads(f.read_text())["meta"].get("target_day") == day.isoformat():
-                return True
+            j = json.loads(f.read_text())
+            if j["meta"].get("target_day") == day.isoformat() and any("error" not in r for r in j.get("rows", [])):
+                return True                         # 전부 실패한 파일은 '받은 것'으로 치지 않음 → 다음 실행에서 다시
         except Exception:
             pass
     return False

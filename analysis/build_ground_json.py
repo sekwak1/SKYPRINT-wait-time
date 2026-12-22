@@ -26,7 +26,7 @@ def q(a, p):
     a = sorted(a); return a[min(len(a) - 1, int(p * len(a)))]
 
 
-car, days = {}, set()
+car, car_tmap, days = {}, {}, set()
 for j in files("kakao_car"):
     for r in j["rows"]:
         if r.get("result_code") != 0 or not r.get("duration_s"):
@@ -35,12 +35,19 @@ for j in files("kakao_car"):
         if d.weekday() >= 5:                       # 시연은 평일 아침 기준 — 주말은 따로 보고 싶으면 이 줄 제거
             continue
         days.add(r["depart_kst"][:10])
+        if r.get("provider") == "tmap":            # 카카오가 막힌 날의 TMAP 대체값 — 계산이 달라 따로 집계
+            car_tmap.setdefault(r["persona"], {}).setdefault(slot15(r["depart_kst"][11:16]), []).append(r["duration_s"] / 60)
+            continue
         car.setdefault(r["persona"], {}).setdefault(slot15(r["depart_kst"][11:16]), []).append(r["duration_s"] / 60)
 
 out_car = {}
 for pid, sl in car.items():
     out_car[pid] = {"by_slot": [{"hhmm": k, "n": len(v), "p50": round(st.median(v), 1), "p90": round(q(v, .9), 1),
                                  "min": round(min(v), 1), "max": round(max(v), 1)} for k, v in sorted(sl.items())], "future": []}
+
+out_car_tmap = {pid: {"by_slot": [{"hhmm": k, "n": len(v), "p50": round(st.median(v), 1), "p90": round(q(v, .9), 1),
+                                   "min": round(min(v), 1), "max": round(max(v), 1)} for k, v in sorted(sl.items())]}
+                for pid, sl in car_tmap.items()}
 
 for j in files("kakao_future"):
     for r in j["rows"]:
@@ -66,7 +73,7 @@ for j in files("tmap_transit"):
 res = {"schema": "skyprint.ground/v1",
        "generated_at_kst": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M"),
        "dest": "인천공항 제2여객터미널", "weekday_days": sorted(days),
-       "states": {"car": "관측(카카오 실시간 경로 반복 조회)", "future": "예측", "transit": "시간표 경로"},
-       "car": out_car, "transit": out_tr}
+       "states": {"car": "관측(카카오 실시간 경로 반복 조회)", "car_tmap": "관측(카카오 접속 실패 시 TMAP 자동차 길찾기 대체)", "future": "예측", "transit": "시간표 경로"},
+       "car": out_car, "car_tmap": out_car_tmap, "transit": out_tr}
 (MART / "ground.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
 print(f"ground.json: 평일 {len(days)}일, 자동차 {sum(len(v['by_slot']) for v in out_car.values())}칸, 대중교통 {sum(len(v) for v in out_tr.values())}건")
