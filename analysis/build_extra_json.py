@@ -67,7 +67,7 @@ def files(api):
 
 def num(v):
     try:
-        return float(str(v).replace(",", ""))
+        return float(str(v).replace(“,”, “”).rstrip(“+”))
     except (TypeError, ValueError):
         return None
 
