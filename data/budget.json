@@ -289,5 +289,22 @@
   "kakao_car": 96,
   "kakao_future": 12,
   "tmap_transit": 9
+ },
+ "2026-12-25": {
+  "icn_t2_queue": 3,
+  "icn_forecast": 3,
+  "kac_time": 3,
+  "kac_congestion": 3,
+  "icn_t1_queue": 3,
+  "icn_parking": 3,
+  "icn_arr_hall": 3,
+  "kac_parking": 3,
+  "icn_flights": 9,
+  "wx_metar": 1,
+  "wx_taf": 1,
+  "adsb": 11,
+  "kac_flights": 9,
+  "kma_warn": 3,
+  "mofa_alarm": 3
  }
 }
