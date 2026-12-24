@@ -1,0 +1,26 @@
+name: collect-flights
+# 기존 두 수집이 비는 시간(KST 00~04시, 11~15시)에 도착 예상시각을 30분마다 저장하고, 빠진 운항 결과를 메웁니다.
+# 05~11시는 collect-wait, 16~24시는 collect-arrivals 안에서 같은 스크립트를 부릅니다.
+on:
+  schedule:
+    - cron: "17,47 2-6,15-19 * * *"   # UTC
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: collect-wait, cancel-in-progress: false }   # 기존 수집과 겹쳐 쓰지 않게 같은 그룹
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: backfill + eta
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
+          python collectors/collect_flight_gap.py || echo "운항 보강 수집 실패(다음 회차에 재시도)"
+          git add -A && git commit -m "flights $(date -u +%FT%H%M)" || echo "변경 없음"
+          git pull --rebase && git push || echo "push 실패(다음 회차에 재시도)"
