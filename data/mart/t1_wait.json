@@ -1,7 +1,7 @@
 {
  "schema": "skyprint.t1-wait/v1",
  "state": "관측",
- "generated_at_kst": "2026-12-24T20:18",
+ "generated_at_kst": "2026-12-24T21:19",
  "snapshots": 504,
  "days": [
   "2026-12-12",
