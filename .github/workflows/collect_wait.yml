@@ -55,6 +55,7 @@ jobs:
             python collectors/collect_extra.py || echo "추가 수집 실패(다음 회차에 재시도)"
             python collectors/collect_ground.py || echo "지상 구간 수집 실패"
             python collectors/collect_live.py || echo "현장(날씨·항공기·국내 운항) 수집 실패"
+            python collectors/collect_flight_gap.py || echo "운항 보강 수집 실패"
             python collectors/collect_more.py || echo "보강(특보·환율·여행경보) 수집 실패"
             python analysis/build_wait_json.py || echo "wait.json 생성 실패"
             python analysis/build_ground_json.py || echo "ground.json 생성 실패"

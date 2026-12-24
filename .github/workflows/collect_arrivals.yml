@@ -32,6 +32,7 @@ jobs:
           python collectors/collect_extra.py icn_t1_queue || echo "T1 출국장 대기 수집 실패"
           python collectors/collect_more.py warn fx || echo "특보·환율 수집 실패"
           python collectors/collect_live.py --icn-final || echo "현장 수집 실패"
+          python collectors/collect_flight_gap.py || echo "운항 보강 수집 실패"
           python analysis/build_wait_json.py || echo "wait.json 생성 실패"
           python analysis/build_extra_json.py || echo "추가 mart 생성 실패"
           python analysis/build_live_json.py || echo "현장 mart 생성 실패"
