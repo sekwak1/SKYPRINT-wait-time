@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: "17,47 7-14 * * *"   # UTC 07~14시 = KST 16:17~23:47
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, actions: write }   # actions: 밤 수집(collect-flights)을 깨우는 데 필요
 concurrency: { group: collect-wait, cancel-in-progress: false }
 jobs:
   run:
@@ -39,3 +39,9 @@ jobs:
           python analysis/build_more_json.py || echo "보강 mart 생성 실패"
           git add -A && git commit -m "arr $(date -u +%FT%H%M)" || echo "변경 없음"
           git pull --rebase && git push || echo "push 실패(다음 회차에 함께 올라감)"
+      - name: 밤 수집 이어달리기
+        if: ${{ always() }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          H=$(TZ=Asia/Seoul date +%-H); M=$(TZ=Asia/Seoul date +%-M)
+          if { [ "$H" -eq 23 ] && [ "$M" -ge 40 ]; } || [ "$H" -lt 4 ]; then gh workflow run collect_flights.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "밤 수집 깨우기 실패"; fi

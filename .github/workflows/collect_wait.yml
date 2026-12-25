@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       probe: { description: "1이면 새 API 연결 확인만 하고 끝냄", required: false, default: "0" }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }   # actions: 아침 수집이 끝나면 낮 수집(collect-flights)을 깨우는 데 필요
 concurrency: { group: collect-wait, cancel-in-progress: false }   # 뒤에 깨어난 실행은 앞 실행이 끝난 뒤 시작 → 11시가 지났으면 바로 끝남
 jobs:
   run:
@@ -68,3 +68,9 @@ jobs:
             sleep 600
           done
           exit 0
+      - name: 낮 수집 이어달리기
+        if: ${{ always() && github.event.inputs.probe != '1' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          H=$(TZ=Asia/Seoul date +%-H)
+          if [ "$H" -ge 10 ] && [ "$H" -lt 15 ]; then gh workflow run collect_flights.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "낮 수집 깨우기 실패"; fi

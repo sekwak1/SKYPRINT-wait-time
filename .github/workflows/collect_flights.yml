@@ -1,5 +1,7 @@
 name: collect-flights
 # 기존 두 수집이 비는 시간(KST 00~04시, 11~15시)에 도착 예상시각을 30분마다 저장하고, 빠진 운항 결과를 메웁니다.
+# GitHub 예약은 자주 빠지므로, 앞 수집(collect-wait 아침, collect-arrivals 밤)이 끝나며 깨우고 한 번 깨면 시간대가 끝날 때까지 반복합니다.
+# 예약은 앞 수집이 못 깨웠을 때를 위한 예비입니다. 이미 도는 중이면 뒤에서 기다렸다가, 시간대가 지났으면 한 번만 받고 끝납니다.
 # 05~11시는 collect-wait, 16~24시는 collect-arrivals 안에서 같은 스크립트를 부릅니다.
 on:
   schedule:
@@ -10,7 +12,7 @@ concurrency: { group: collect-wait, cancel-in-progress: false }   # 기존 수�
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,6 +23,14 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: |
           git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
-          python collectors/collect_flight_gap.py || echo "운항 보강 수집 실패(다음 회차에 재시도)"
-          git add -A && git commit -m "flights $(date -u +%FT%H%M)" || echo "변경 없음"
-          git pull --rebase && git push || echo "push 실패(다음 회차에 재시도)"
+          export TZ=Asia/Seoul; H=$(date +%-H); NOW=$(date +%s); END=$NOW          # 그 밖의 시간: 한 번만
+          if [ "$H" -lt 5 ]; then END=$(date -d 'today 04:45' +%s)
+          elif [ "$H" -eq 23 ]; then END=$(date -d 'tomorrow 04:45' +%s)
+          elif [ "$H" -ge 10 ] && [ "$H" -lt 16 ]; then END=$(date -d 'today 15:50' +%s); fi
+          while true; do
+            python collectors/collect_flight_gap.py || echo "운항 보강 수집 실패(다음 회차에 재시도)"
+            git add -A && git commit -m "flights $(date -u +%FT%H%M)" || echo "변경 없음"
+            git pull --rebase && git push || echo "push 실패(다음 회차에 재시도)"
+            if [ $(( $(date +%s) + 1800 )) -gt "$END" ]; then break; fi
+            sleep 1800
+          done
