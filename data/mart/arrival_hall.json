@@ -1,7 +1,7 @@
 {
  "schema": "skyprint.arrival-hall/v1",
  "state": "관측(공항 발표 · 현재 ±2시간)",
- "generated_at_kst": "2026-12-27T10:23",
+ "generated_at_kst": "2026-12-27T10:36",
  "latest": {
   "t": "2026-12-27T10:22",
   "flights": [
