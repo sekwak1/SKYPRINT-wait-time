@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: "17,47 2-6,15-19 * * *"   # UTC
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, actions: write }   # actions: 연결이 막힌 서버에서 새 서버로 갈아타는 데 필요
 concurrency: { group: collect-wait, cancel-in-progress: false }   # 기존 수집과 겹쳐 쓰지 않게 같은 그룹
 jobs:
   run:
@@ -21,6 +21,7 @@ jobs:
       - name: backfill + eta
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "collector"; git config user.email "collector@users.noreply.github.com"
           export TZ=Asia/Seoul; H=$(date +%-H); NOW=$(date +%s); END=$NOW          # 그 밖의 시간: 한 번만
@@ -28,9 +29,15 @@ jobs:
           elif [ "$H" -eq 23 ]; then END=$(date -d 'tomorrow 04:45' +%s)
           elif [ "$H" -ge 10 ] && [ "$H" -lt 16 ]; then END=$(date -d 'today 15:50' +%s); fi
           while true; do
-            python collectors/collect_flight_gap.py || echo "운항 보강 수집 실패(다음 회차에 재시도)"
+            python collectors/collect_flight_gap.py 2>&1 | tee /tmp/gap.log
             git add -A && git commit -m "flights $(date -u +%FT%H%M)" || echo "변경 없음"
             git pull --rebase && git push || echo "push 실패(다음 회차에 재시도)"
+            # 이 서버에서 API 연결이 안 되면 15분 뒤 새 서버로 다시 시작 (12/26 낮: 한 서버가 5시간 내내 연결 실패)
+            if grep -q "호출 실패" /tmp/gap.log && [ $(( $(date +%s) + 900 )) -le "$END" ]; then
+              sleep 900
+              if gh workflow run collect_flights.yml --repo "$GITHUB_REPOSITORY" --ref main; then echo "새 서버로 다시 시작"; break; fi
+              echo "새 서버 깨우기 실패 — 이 서버에서 계속"; continue
+            fi
             if [ $(( $(date +%s) + 1800 )) -gt "$END" ]; then break; fi
             sleep 1800
           done
