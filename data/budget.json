@@ -365,5 +365,8 @@
   "mofa_alarm": 1,
   "kakao_future": 12,
   "tmap_transit": 9
+ },
+ "2026-12-29": {
+  "icn_flights": 2
  }
 }
