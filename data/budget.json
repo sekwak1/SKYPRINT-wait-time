@@ -367,7 +367,7 @@
   "tmap_transit": 9
  },
  "2026-12-29": {
-  "icn_flights": 243,
+  "icn_flights": 246,
   "icn_t2_queue": 15,
   "icn_forecast": 2,
   "kac_time": 19,
@@ -385,5 +385,8 @@
   "mofa_alarm": 6,
   "kakao_future": 12,
   "tmap_transit": 9
+ },
+ "2026-12-30": {
+  "icn_flights": 4
  }
 }
