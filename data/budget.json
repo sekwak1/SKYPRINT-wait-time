@@ -428,21 +428,21 @@
   "tmap_transit": 9
  },
  "2027-01-01": {
-  "icn_flights": 144,
-  "icn_t2_queue": 16,
+  "icn_flights": 157,
+  "icn_t2_queue": 17,
   "icn_forecast": 11,
-  "kac_time": 15,
-  "kac_congestion": 15,
-  "icn_t1_queue": 15,
-  "icn_parking": 17,
-  "icn_arr_hall": 58,
-  "kac_parking": 15,
-  "kakao_car": 45,
+  "kac_time": 16,
+  "kac_congestion": 16,
+  "icn_t1_queue": 16,
+  "icn_parking": 18,
+  "icn_arr_hall": 62,
+  "kac_parking": 16,
+  "kakao_car": 48,
   "wx_metar": 6,
   "wx_taf": 1,
-  "adsb": 19,
-  "kac_flights": 96,
-  "kma_warn": 5,
+  "adsb": 20,
+  "kac_flights": 115,
+  "kma_warn": 6,
   "mofa_alarm": 3
  }
 }
