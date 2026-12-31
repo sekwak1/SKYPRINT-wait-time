@@ -426,5 +426,8 @@
   "mofa_alarm": 25,
   "kakao_future": 12,
   "tmap_transit": 9
+ },
+ "2027-01-01": {
+  "icn_flights": 5
  }
 }
