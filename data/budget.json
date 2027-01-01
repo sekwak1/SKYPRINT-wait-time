@@ -444,5 +444,8 @@
   "kac_flights": 352,
   "kma_warn": 37,
   "mofa_alarm": 3
+ },
+ "2027-01-02": {
+  "icn_flights": 3
  }
 }
