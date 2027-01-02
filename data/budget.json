@@ -446,21 +446,21 @@
   "mofa_alarm": 3
  },
  "2027-01-02": {
-  "icn_flights": 333,
-  "icn_t2_queue": 44,
+  "icn_flights": 374,
+  "icn_t2_queue": 45,
   "icn_forecast": 13,
-  "kac_time": 54,
-  "kac_congestion": 52,
-  "icn_t1_queue": 48,
+  "kac_time": 55,
+  "kac_congestion": 53,
+  "icn_t1_queue": 49,
   "icn_parking": 32,
-  "icn_arr_hall": 109,
+  "icn_arr_hall": 111,
   "kac_parking": 54,
   "kakao_car": 93,
-  "wx_metar": 23,
-  "wx_taf": 4,
+  "wx_metar": 24,
+  "wx_taf": 5,
   "adsb": 37,
   "kac_flights": 339,
-  "kma_warn": 30,
+  "kma_warn": 33,
   "mofa_alarm": 1
  }
 }
